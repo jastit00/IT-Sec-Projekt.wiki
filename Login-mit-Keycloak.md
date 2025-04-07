@@ -6,10 +6,6 @@ Autor: Michaja Hummel
 
 ### Motivation
 
-Warum soll dieses Modul umgesetzt werden? 
-Welche User-Stories werden implementiert?
-Welche Technologie wurde gewählt und wieso?
-
 Login mit Keycloak zur Authentifikation und Authorisierung. Keycloak ist notwendig, um einen sicheren Login zu dem Web-Dashboard zu erhalten. Frontend User Story #3 wurde umgesetzt.
 
 ### Terminologie
