@@ -1,6 +1,6 @@
 # Prozessübersicht
-Es kann nicht direkt auf main in GitHub gearbeitet werden. Alle ¨Anderungen werden auf
-Branches umgesetzt, welche dann mit Pull-Requests mit main gemerged werden. Folgende
+Es kann nicht direkt auf main in GitHub gearbeitet werden. Alle Änderungen werden auf
+den frontend/backend Branches umgesetzt, welche dann am Ende mit Pull-Requests mit main gemerged werden. Folgende
 Entwicklungsschritte sollten immer umgesetzt werden:
 --
 1. main pull
@@ -21,7 +21,7 @@ Entwicklungsschritte sollten immer umgesetzt werden:
 
 7. Review des Pull-Requests durch anderen Entwickler (OK in den Pull-Request-Kommentaren)
 
-8. Merge mit main branch
+8. Merge mit Frontend/Backend Branch
 
 9. done in Jira und Zeitaufwand eintragen
 --
