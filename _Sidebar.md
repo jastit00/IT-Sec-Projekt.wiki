@@ -2,7 +2,7 @@
   <li>Organisation
     <ul>
       <li>Muster Modul</li>
-      <li>Entwicklungsprozess</li>
+      <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Entwicklungsprozess>"Entwicklungsprozess</a></li>
     </ul>
 </li>
 <li>Modulhandbuch
