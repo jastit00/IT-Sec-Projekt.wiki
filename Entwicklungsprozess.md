@@ -12,10 +12,10 @@ Entwicklungsschritte sollten immer umgesetzt werden:
 4. Commit und Push auf Branch
 
 5. Vor Pull-Request muss erfolgen:
-Code checken mit SonarQube
-Code kommentieren
-Testing durch Unit-Tests und/oder Integration-Tests
-GitHub-Wiki-Artikel gemäß des Modulmusters in Abbildung 6 erstellen
+* Code checken mit SonarQube
+* Code kommentieren
+* Testing durch Unit-Tests und/oder Integration-Tests
+* GitHub-Wiki-Artikel gemäß des Modulmusters in Abbildung 6 erstellen
 
 6. Pull-Request erstellen
 
