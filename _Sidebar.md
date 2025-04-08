@@ -1,8 +1,8 @@
 <ul>
   <li>Organisation
     <ul>
-      <li>Muster Modul</li>
-      <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Entwicklungsprozess>"Entwicklungsprozess</a></li>
+      <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Muster-Modulartikel">Muster Modul</a></li>
+      <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Entwicklungsprozess">Entwicklungsprozess</a></li>
     </ul>
 </li>
 <li>Modulhandbuch
