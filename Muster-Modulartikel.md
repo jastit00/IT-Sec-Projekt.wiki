@@ -18,6 +18,8 @@ evtl Erklären von Fachbegriffen, intern genutzte Begriffe welche zum Verständn
 
 Wie funktioniert das Modul?
 Graphen mit Draw.io
+Input/Output, Schnittstellen 
+
 ## 
 
 Welchen Einfluss hat das Modul auf das Gesamtsystem?
