@@ -1,4 +1,4 @@
-# Modul:  Bruteforce Angrifferkennung
+# Modul:  Bruteforce Angriffserkennung
 
 Autor: Yunis
 
