@@ -1,6 +1,6 @@
-# Modul: Titel
+# Modul: Test für die Brute force Angriffe
 
-Autor:
+Autor:Yunis
 
 ## Einführung
 
@@ -40,15 +40,12 @@ Nachvollziehbarkeit: Alle Vorfälle sind dokumentiert (z. B. für Audits).
 
 Erweiterbarkeit: Basis für weitere Erkennungen (z. B. Bot-Aktivitäten).
 ## Risiken
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Risiko | Lösung
--- | --
-False Positives | Schwellenwerte anpassen
-Duplikate | Incident-Erkennung prüfen
-Last bei vielen Logins | Datenbankoptimierung
-Verteilte Angriffe | Erweiterung auf mehrere IPs
+False Positives – normale Nutzer werden fälschlich als Angreifer erkannt
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+Performance-Probleme – Analyse bei vielen Logins kann das System belasten
+
+Nicht erkannte Angriffe – z. B. verteilte Angriffe von verschiedenen IPs
+
+Doppelte Incidents – bei mehrfacher Erkennung desselben Angriffs
+
+Fehlkonfiguration – falsche Schwellenwerte führen zu zu sensibler oder zu träger Erkennung
