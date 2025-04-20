@@ -1,6 +1,6 @@
-# Modul: Test für die Brute force Angriffe
+# Modul:  Bruteforce Angrifferkennung
 
-Autor:Yunis
+Autor: Yunis
 
 ## Einführung
 
