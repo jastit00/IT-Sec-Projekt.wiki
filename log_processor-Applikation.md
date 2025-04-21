@@ -3,7 +3,7 @@
 Autor: Victoria L.H.
 ### Einführung
 
-Applikation, die die Logs liest, verarbeitet und in die Datenbank schreibt.
+Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahierten Informationen in eine Datenbank schreibt.
 
 ---
 
