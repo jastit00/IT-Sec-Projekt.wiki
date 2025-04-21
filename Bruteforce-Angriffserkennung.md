@@ -24,6 +24,7 @@ Erkennt ≥10 Fehlversuche in kurzer Zeit (z. B. 5 Min)
 Erstellt Incident, wenn Kriterium erfüllt
 
 Output: Dictionary mit erkannten Angriffen
+
 Wie funktioniert das Modul?
 Das Modul analysiert Login-Versuche aus der Datenbank. Wenn viele fehlgeschlagene Logins (z. B. ≥10) in einem kurzen Zeitraum (z. B. 5 Minuten) von derselben IP-Adresse auftreten, wird ein Brute-Force-Angriff erkannt. In diesem Fall wird ein Incident (Sicherheitsvorfall) gespeichert.
 
