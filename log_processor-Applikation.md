@@ -13,7 +13,7 @@ Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitu
 #### `models.py`
 In diesem Skript werden alle Attribute definiert, die relevant sind und die man aus der Log Datei herausziehen möchte (z.B. timestamp, IP Adresse etc.)
 
-Diesen Skript besteh aus zwei Teile: Die Kreirung der Klasse mit ihre Attribute und danach eine Funktion für das Drücken dieser Klasse.
+Das Skript besteht aus zwei Teilen: Definition einer Klasse mit den relevanten Attributen und danach eine Funktion zum Instanziieren dieser Klasse.
 
 Die Definition der Attribute folgt folgendes Struktur:
 ```<Name des Attributs> = models.<Typs des Attributs>()```
