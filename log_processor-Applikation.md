@@ -1,0 +1,46 @@
+## `log_processor`
+
+Autor: Victoria L.H.
+### Einführung
+
+Applikation, die die Logs liest, verarbeitet und in die Datenbank schreibt.
+
+---
+
+### Beschreibung
+Die Applikation besteht aus Python Skripte. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind `models.py` und `views.py`.
+
+#### `models.py`
+In diesen Skript schreiben man alle Attributen, die relevant sind und die man aus der Log Datei herausziehen möchte (z.B. timestamp, IP Adresse etc.)
+
+Diesen Skript besteh aus zwei Teile: Die Kreirung der Klasse mit ihre Attribute und danach eine Funktion für das Drücken dieser Klasse.
+
+Die Definition der Attribute folgt folgendes Struktur:
+```<Name des Attributs> = models.<Typs des Attributs>()```
+, wo `models` aus der Bibliotek django.db kommt.
+Um alle arten von Type zu sehen, bitte schauen Sie in der [offizielle Dokumentation](https://docs.djangoproject.com/en/5.2/topics/db/models/).
+
+
+> [!NOTE]
+> Wenn die Log Dateien neue Informationen oder eine neue Struktur haben, muss in diesen Skript eine Ergänzung bzw. eine Veränderung gemacht werden.
+
+
+
+#### `views.py`
+
+In diesen Skript befindet sich die Logik der Applikation. Diesen liest die Logs und filtiert die Informationen.
+
+Die Funktionen in `views.py` können in zwei Gruppe geteilt werden: I/O und log stripping.
+
+Im I/O wird die Datei geöffnet, durch jede Zeile iteriert und als letztes ein Eintrag in der Datenbanken gemacht. Dies wird nur gemacht, wenn der Eintrag noch nicht existiert.
+
+Im log stripping Teil wird der Log Eintrag klassifiziert und dannach die Informationen daraus extrahiert.
+
+> [!NOTE]
+> Die Extrahierung der Information verläuft über string slicing. Das heißt, dass das Extrahieren von der Position der Information abhängt. In Falle dass die Reihenfolge der Informationen in den Log Eintrag verändert wurde, dann muss hier eine Veränderung folgen.
+
+---
+
+### Risiken
+
+Da das iterative Verfahren nicht parallelisiert ist, ist diese Applikation, je nach Länge des Log, CPU-intensiv.
