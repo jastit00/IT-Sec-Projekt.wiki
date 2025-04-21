@@ -8,10 +8,10 @@ Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahi
 ---
 
 ### Beschreibung
-Die Applikation besteht aus Python Skripte. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind `models.py` und `views.py`.
+Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind `models.py` und `views.py`.
 
 #### `models.py`
-In diesen Skript schreiben man alle Attributen, die relevant sind und die man aus der Log Datei herausziehen möchte (z.B. timestamp, IP Adresse etc.)
+In diesem Skript werden alle Attribute definiert, die relevant sind und die man aus der Log Datei herausziehen möchte (z.B. timestamp, IP Adresse etc.)
 
 Diesen Skript besteh aus zwei Teile: Die Kreirung der Klasse mit ihre Attribute und danach eine Funktion für das Drücken dieser Klasse.
 
