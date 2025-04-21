@@ -21,7 +21,7 @@ Die Definition der Attribute folgt folgendes Struktur:
 Um alle arten von Type zu sehen, bitte schauen Sie in der [offizielle Dokumentation](https://docs.djangoproject.com/en/5.2/topics/db/models/).
 
 
-> [!HINWEIS]
+> [!NOTE]
 > Wenn die Log Dateien neue Informationen oder eine neue Struktur haben, muss in dieses Skript eine Ergänzung bzw. eine Veränderung gemacht werden.
 
 
