@@ -1,6 +1,6 @@
 # Modul:  Bruteforce Angriffserkennung
 
-Autor: Yunis
+Autor: Yunis Ghazali
 
 ## Einführung
 
