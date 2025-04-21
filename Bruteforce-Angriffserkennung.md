@@ -25,14 +25,12 @@ Erstellt Incident, wenn Kriterium erfüllt
 
 Output: Dictionary mit erkannten Angriffen
 
-Wie funktioniert das Modul?
+## Wie funktioniert das Modul?
 Das Modul analysiert Login-Versuche aus der Datenbank. Wenn viele fehlgeschlagene Logins (z. B. ≥10) in einem kurzen Zeitraum (z. B. 5 Minuten) von derselben IP-Adresse auftreten, wird ein Brute-Force-Angriff erkannt. In diesem Fall wird ein Incident (Sicherheitsvorfall) gespeichert.
 
 Mit den Tests wird geprüft, ob das Erkennungssystem korrekt funktioniert – z. B. ob es keine Fehlalarme gibt oder ob doppelte Incidents vermieden werden.
 
-## 
-
-Welchen Einfluss hat das Modul auf das Gesamtsystem?
+## Welchen Einfluss hat das Modul auf das Gesamtsystem?
 
 Erhöhte Sicherheit: Angriffe werden automatisch erkannt und gespeichert.
 
