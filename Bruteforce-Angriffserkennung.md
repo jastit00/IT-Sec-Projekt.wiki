@@ -18,7 +18,7 @@ Time Window: Zeitraum zur Bewertung von Login-Häufigkeit
 ## Technische Beschreibung
 Liest Login-Daten (User_Login)
 
-Erkennt ≥10 Fehlversuche in kurzer Zeit (z. B. 5 Min)
+Erkennt ≥10 Fehlversuche in Time Window, kurzer Zeit (z. B. 5 Min)
 
 Erstellt Incident, wenn Kriterium erfüllt
 
