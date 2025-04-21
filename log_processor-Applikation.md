@@ -34,7 +34,7 @@ Die Funktionen in `views.py` können in zwei Gruppe geteilt werden: I/O und log 
 
 Im I/O wird die Datei geöffnet, durch jede Zeile iteriert und als letztes ein Eintrag in der Datenbanken gemacht. Dies wird nur gemacht, wenn der Eintrag noch nicht existiert.
 
-Im log stripping Teil wird der Log Eintrag klassifiziert und dannach die Informationen daraus extrahiert.
+Im log stripping Teil wird der Log Eintrag klassifiziert und danach die Informationen daraus extrahiert.
 
 > [!NOTE]
 > Die Extrahierung der Information verläuft über string slicing. Das heißt, dass das Extrahieren von der Position der Information abhängt. In Falle dass die Reihenfolge der Informationen in den Log Eintrag verändert wurde, dann muss hier eine Veränderung folgen.
@@ -43,4 +43,4 @@ Im log stripping Teil wird der Log Eintrag klassifiziert und dannach die Informa
 
 ### Risiken
 
-Da das iterative Verfahren nicht parallelisiert ist, ist diese Applikation, je nach Länge des Log, CPU-intensiv.
+Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
