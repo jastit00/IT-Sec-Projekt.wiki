@@ -14,7 +14,6 @@ Incident: Gespeicherter Sicherheitsvorfall
 Wrapper: detect_incidents() ruft mehrere Erkennungen auf
 
 Time Window: Zeitraum zur Bewertung von Login-Häufigkeit
-evtl Erklären von Fachbegriffen, intern genutzte Begriffe welche zum Verständnis wichtig sind
 
 ## Technische Beschreibung
 Liest Login-Daten (User_Login)
