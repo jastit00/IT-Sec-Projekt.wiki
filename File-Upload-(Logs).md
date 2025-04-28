@@ -18,7 +18,7 @@ Dadurch können Logs effizient gesammelt, gespeichert und weiterverarbeitet werd
 
 ## Technische Beschreibung
 
-1. Benutzer klickt auf "Upload" und wählt Log-Datei aus.
+1. Benutzer klickt auf "Upload File" und wählt Log-Datei aus.
 2. Nach Bestätigung wird die Datei per API-Request an das Backend gesendet.
 3. Das Backend empfängt und speichert die Datei oder verarbeitet sie weiter.
 
