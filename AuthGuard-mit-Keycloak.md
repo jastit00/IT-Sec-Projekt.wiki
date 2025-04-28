@@ -5,7 +5,7 @@ Marcel Nicklaß
 ## Einführung
 
 ### Motivation
-Das Modul ermöglicht die Absicherung von Routen über einen AuthGuard, der die Benutzeranmeldung über Keycloak sicherstellt. Nur authentifizierte Benutzer dürfen auf geschützte Bereiche des Web-Dashboards zugreifen. Keycloak übernimmt dabei die Authentifizierung, der AuthGuard kontrolliert den Zugriff auf Basis des Anmeldestatus.
+Das Modul ermöglicht die Absicherung von Routen über einen AuthGuard, der die Benutzeranmeldung über Keycloak sicherstellt. Nur authentifizierte Benutzer dürfen auf geschützte Bereiche des Web-Dashboards zugreifen. Keycloak übernimmt dabei die Authentifizierung, der AuthGuard kontrolliert den Zugriff auf Basis des Anmeldestatus. Frontend User Story #3 wurde umgesetzt.
 
 ### Terminologie
 AuthGuard: Mechanismus in Angular zur Absicherung von Routen gegen unautorisierte Zugriffe.
