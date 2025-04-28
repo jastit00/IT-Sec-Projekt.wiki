@@ -7,7 +7,7 @@ Autor: Marcel Nicklaß
 ### Motivation
 
 Dieses Modul ermöglicht es Benutzern, Log-Dateien über das Web-Frontend hochzuladen und anschließend über eine API an das Backend-System weiterzuleiten.  
-Dadurch können Logs effizient gesammelt, gespeichert und weiterverarbeitet werden (zur Auswertung der Logs). User Story Nr. 12
+Dadurch können Logs effizient gesammelt, gespeichert und weiterverarbeitet werden (zur Auswertung der Logs). Frontend User Story #12 wurde umgesetzt.
 
 
 
