@@ -1,6 +1,8 @@
 # Modul:  Bruteforce Angriffserkennung
 
 Autor: Yunis Ghazali
+Korrektur: Vincent Kehl
+
 
 ## Einführung
 
@@ -26,6 +28,7 @@ Output: Dictionary mit erkannten Angriffen
 
 ## Konfiguration
 `BRUTE_FORCE_ATTEMPT_THRESHOLD = 13`
+
 `BRUTE_FORCE_TIME_DELTA = timedelta(minutes=5)`
 
 
