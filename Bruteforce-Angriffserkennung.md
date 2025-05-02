@@ -11,7 +11,7 @@ Brute-Force: Automatisiertes Erraten von Passwörtern
 
 Incident: Gespeicherter Sicherheitsvorfall
 
-Wrapper: detect_incidents() ruft mehrere Erkennungen auf
+Wrapper: 'detect_incidents()' ruft mehrere Erkennungen auf
 
 Time Window: Zeitraum zur Bewertung von Login-Häufigkeit
 
