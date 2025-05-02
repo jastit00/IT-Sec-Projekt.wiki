@@ -11,7 +11,7 @@ Brute-Force: Automatisiertes Erraten von Passwörtern
 
 Incident: Gespeicherter Sicherheitsvorfall
 
-Wrapper: 'detect_incidents()' ruft mehrere Erkennungen auf
+Wrapper: detect_incidents() ruft mehrere Erkennungen auf
 
 Time Window: Zeitraum zur Bewertung von Login-Häufigkeit
 
@@ -23,6 +23,11 @@ Erkennt ≥10 Fehlversuche in Time Window, kurzer Zeit (z. B. 5 Min)
 Erstellt Incident, wenn Kriterium erfüllt
 
 Output: Dictionary mit erkannten Angriffen
+
+## Konfiguration
+`BRUTE_FORCE_ATTEMPT_THRESHOLD = 13`
+`BRUTE_FORCE_TIME_DELTA = timedelta(minutes=5)`
+
 
 ## Wie funktioniert das Modul?
 Das Modul analysiert Login-Versuche aus der Datenbank. Wenn viele fehlgeschlagene Logins (z. B. ≥10) in einem kurzen Zeitraum (z. B. 5 Minuten) von derselben IP-Adresse auftreten, wird ein Brute-Force-Angriff erkannt. In diesem Fall wird ein Incident (Sicherheitsvorfall) gespeichert.
