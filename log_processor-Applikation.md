@@ -28,18 +28,21 @@ Um alle arten von Type zu sehen, bitte schauen Sie in der [offizielle Dokumentat
 
 
 
-#### `views.py`
+#### `services.py`
 
-In diesen Skript befindet sich die Logik der Applikation. Diesen liest die Logs und filtiert die Informationen.
+Dieses Skript enthält die zentrale Logik der Applikation. Es liest die Logdatei zeilenweise ein und filtert die relevanten Informationen.
 
-Die Funktionen in `views.py` können in zwei Gruppe geteilt werden: I/O und log stripping.
+Die Funktionen in services.py lassen sich in zwei Gruppen unterteilen: I/O und Log-Stripping.
 
-Im I/O wird die Datei geöffnet, durch jede Zeile iteriert und als letztes ein Eintrag in der Datenbanken gemacht. Dies wird nur gemacht, wenn der Eintrag noch nicht existiert.
-
+Der I/O-Bereich umfasst das Öffnen der Logdatei, das Iterieren über jede Zeile sowie das Einfügen neuer Einträge in die Datenbank – allerdings nur, wenn ein entsprechender Eintrag noch nicht existiert.
 Im log stripping Teil wird der Log Eintrag klassifiziert und danach die Informationen daraus extrahiert.
 
 > [!NOTE]
-> Die Extrahierung der Information verläuft über string slicing. Das heißt, dass das Extrahieren von der Position der Information abhängt. In Falle dass die Reihenfolge der Informationen in den Log Eintrag verändert wurde, dann muss hier eine Veränderung folgen.
+Die Extraktion der Informationen erfolgt mittels regulärer Ausdrücke (Regex). Sie basiert auf bestimmten Mustern im Logeintrag. Falls sich das Format oder die Struktur der Logeinträge ändert, müssen die entsprechenden Regex-Ausdrücke angepasst werden.
+
+#### `views.py`
+
+In diesem Skript ist die API-Schnittstelle zum Hochladen von Logdateien definiert.
 
 ---
 
