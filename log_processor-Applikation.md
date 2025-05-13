@@ -106,18 +106,3 @@ UsysConfigSerializer: Für Konfigurationsänderungen
 
 LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
 ...
-
-```class UserLoginSerializer(serializers.ModelSerializer):
-     class Meta:
-        model = User_Login
-        fields = '__all__'
-
-- Gibt alle Felder des Modells User_Login als JSON zurück.
-- Wird z. B. im View processed_logins verwendet.
-
-#### Risiken
-
-1)Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
-Mögliche DoS durch große Datei-Uploads
-2)Ein Angreifer könnte durch wiederholtes Hochladen großer Dateien die Serverressourcen auslasten (Diskspace, CPU).
- Empfehlung: Upload-Größe begrenzen
