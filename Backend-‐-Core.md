@@ -1,3 +1,5 @@
+Autor: Vincent Kehl 
+
 The **backend** project handles business logic, data persistence, and detection functionalities for the **IT-Security-Projekt**. It is composed of two main Django apps:
 ### `log_processor`
 - Parses and validates uploaded log files.
