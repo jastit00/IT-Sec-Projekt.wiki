@@ -112,8 +112,8 @@ LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
         model = User_Login
         fields = '__all__'
 
-→ Gibt alle Felder des Modells User_Login als JSON zurück.
-→ Wird z. B. im View processed_logins verwendet.
+- Gibt alle Felder des Modells User_Login als JSON zurück.
+- Wird z. B. im View processed_logins verwendet.
 
 #### Risiken
 
