@@ -107,7 +107,7 @@ UsysConfigSerializer: Für Konfigurationsänderungen
 LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
 ...
 
- class Meta:
+ ```class Meta:
         model = User_Login
         fields = '__all__'
 
