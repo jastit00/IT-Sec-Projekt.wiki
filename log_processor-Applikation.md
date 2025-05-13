@@ -1,8 +1,7 @@
 ## `log_processor`
 
-Autor: Victoria L.H.
+Autor: Yunis G
 
-Korrektur: Yunis G., Vincent K.
 ### Einführung
 
 Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahierten Informationen in eine Datenbank schreibt.
