@@ -112,7 +112,8 @@ Das Skript enthält die Klassen, je für ein Datenmodell:
   ```class UserLoginSerializer(serializers.ModelSerializer):
      class Meta:
         model = User_Login
-        fields = '__all__'```
+        fields = '__all__'
+```
 → Gibt alle Felder des Modells User_Login als JSON zurück.
 → Wird z. B. im View processed_logins verwendet.
 
