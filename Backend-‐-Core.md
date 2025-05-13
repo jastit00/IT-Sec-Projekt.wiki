@@ -2,17 +2,17 @@ Autor: Vincent Kehl
 
 
 
-The **backend** project handles business logic, data persistence, and detection functionalities for the **IT-Security-Projekt**. It is composed of two main Django apps:
+Das Backend ist verantwortlich für die Verarbeitung von Logdaten, die Analyse sicherheitsrelevanter Ereignisse und die Bereitstellung entsprechender Schnittstellen. Die Umsetzung erfolgt über zwei zentrale Django-Anwendungen:
 ### `log_processor`
-- Parses and validates uploaded log files.
-- Extracts login events and configuration changes.
-- Stores structured log data in the database.
+- Kümmert sich um das Einlesen und Prüfen eingehender Logdateien.
+- Extrahiert Anmeldevorgänge und Änderung in den Systemeinstellungen.
+- Wandelt Rohdaten in eine strukturierte Form um und speichert sie in der Datenbank.
 ### `incident_detector`
-- Monitors logs for signs of security breaches or policy violations.
-- Detects repeated failed login attempts, suspicious configuration changes, etc.
-- Provides API endpoints for viewing and resolving detected incidents.
+- Analysiert die gespeicherten Logs auf sicherheitskritische Aktivitäten.
+- Erkennt verdächtige Muster wie mehrfache fehlgeschlagene Loginversuche oder ungewöhnliche Änderungen an Konfigurationen auf.
+- Generiert Incidents aus den sicherheitskritischen Events.
 
-## Project Structure
+## Projektstruktur
 ```
 IT-Security-Projekt/
 │   .env
@@ -47,11 +47,11 @@ IT-Security-Projekt/
 ```
 
 ## Core Technologies
-- **Python** – Programming language
-- **Django** – Web framework and ORM
-- **Django REST Framework** – API serialization and request handling
-- **PostgreSQL** – Database
-- **dotenv** – Environment variable management
+- **Python** – Programmiersprache 
+- **Django** – Web-Framework mit ORM zur Datenbankanbindung
+- **Django REST Framework** – Modul zur Umsetzung von RESTful-APIs und zur Verarbeitung von Anfragen
+- **PostgreSQL** – Relationale Datenbank zur Speicherung der Logdaten 
+- **dotenv** – Verwaltung von Umgebungsvariablen
 
 |Library|Purpose|
 |---|---|
