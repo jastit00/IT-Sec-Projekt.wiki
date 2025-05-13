@@ -84,7 +84,8 @@ Zweck:
 Vermeidung von Duplikaten. Vor dem Speichern wird geprüft, ob eine Datei mit identischem Inhalt (gleicher Hash) bereits existiert:
 ```
 if UploadedLogFile.objects.filter(file_hash=file_hash).exists():
-    return Response({"status": "error", "message": "Diese Datei wurde bereits hochgeladen."}, ...)```
+    return Response({"status": "error", "message": "Diese Datei wurde bereits hochgeladen."}, ...)
+```
 Der Hash wird zusammen mit weiteren Metadaten (Dateiname, Benutzer, Upload-Zeitpunkt, Status) im UploadedLogFile-Modell gespeichert und über den Serializer bereitgestellt.
 
 `processed_logins`, `processed_config_changes`, `processed_incidents` ...
