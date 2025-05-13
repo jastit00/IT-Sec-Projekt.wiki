@@ -98,6 +98,7 @@ Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge.
 
 In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbankobjekte in JSON übersetzt und wieder zurückkonvertiert werden – insbesondere beim Zugriff auf Logdaten über die API-Endpunkte.
 
+
 Das Skript enthält die Klassen, je für ein Datenmodell:
 
     UserLoginSerializer: Für Login-Ereignisse
@@ -109,7 +110,7 @@ Das Skript enthält die Klassen, je für ein Datenmodell:
     LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
     ...
 
-  ```class UserLoginSerializer(serializers.ModelSerializer):
+ ```class UserLoginSerializer(serializers.ModelSerializer):
      class Meta:
         model = User_Login
         fields = '__all__'
