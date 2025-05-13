@@ -99,70 +99,69 @@ DATABASES = {
 | --------------------------------- | ---------------------------------------------- |
 | `python manage.py flush`          | Löscht alle Daten aus der Datenbank            |
 | `python manage.py makemigrations` | Erstellt Migrationsdateien basierend auf Änderungen an den Datenmodellen |
-| `python manage.py migrate`        | Führt die Migrationen aus und aktualisiert die Datenbankstruktur entsprechend             |
+| `python manage.py migrate`        | Führt die Migrationen aus und aktualisiert die Datenbankstruktur entsprechend |
 | `python manage.py runserver`      | Startet den Django-Webserver                  |
 
-## Testing
-Unit tests are located in:
+## Tests
+Die Unit-Tests befinden sich in:
 - `log_processor/tests.py`
 - `incident_detector/tests.py`
 
-Run all tests with:
+Alle Tests können mit folgendem Befehl ausgeführt werden:
 ```bash
 python manage.py test
 ```
 
-## API Endpoints (`log_processor/views.py`)
+## API-Endpunkte (`log_processor/views.py`)
 
-|Method|Endpoint|Description|
+|Methode|Endpunkt|Beschreibung|
 |---|---|---|
-|POST|`/api/logs/upload/`|Upload log files|
-|GET|`/api/logs/logins/`|Retrieve login records|
-|GET|`/api/logs/config-changes/`|Get system configuration changes|
-|GET|`/api/logs/incidents/`|Get detected incidents|
+|POST|`/api/logfiles/upload/`|Upload von Logdateien|
+|GET|`/api/logfiles/logins/`|Abruf gespeicherter Login-Ereignisse|
+|GET|`/api/logfiles/config-changes/`|Anzeige von Änderungen an Systemkonfigurationen|
+|GET|`/api/logfiles/incidents/`|Rückgabe erkannter Incidents|
 
 # **Log Processor**
-## ORM Models (`log_processor/models.py`)
+## ORM Modelle (`log_processor/models.py`)
 
 ### `User_Login`
-Represents a user's login attempt.
-**Fields:**
-- `log_type` (`CharField`) – Type of log event 
-- `timestamp` (`DateTimeField`) – Time of login
-- `username` (`CharField`) – Username 
-- `ip_address` (`GenericIPAddressField`) – IP of origin
-- `terminal` (`CharField`) – Terminal ID (optional)
-- `result` (`CharField`) – Result (e.g., success, failure)
+Repräsentiert einen Login-Vorgang eines Benutzers.
+**Felder:**
+- `log_type` (`CharField`) – Typ des Log-Ereignisses
+- `timestamp` (`DateTimeField`) – Zeitstempel des Logins
+- `username` (`CharField`) – Benutzername
+- `ip_address` (`GenericIPAddressField`) – Ursprungs-IP-Adresse
+- `terminal` (`CharField`) – Session 
+- `result` (`CharField`) – Ergebnis (success, failure)
 ### `User_Logout`
-Represents a logout event.
-**Fields:**
-- `log_type` (`CharField`) – Type of log event
-- `timestamp` (`DateTimeField`) – Time of logout
-- `username` (`CharField`) – Username
-- `terminal` (`CharField`) – Terminal ID
-- `result` (`CharField`) – Result of the operation
+Repräsentiert ein Logout-Ereignis eines Benutzers.
+**Felder:**
+- `log_type` (`CharField`) – Typ des Log-Ereignisses
+- `timestamp` (`DateTimeField`) – Zeitstempel des Logouts
+- `username` (`CharField`) – Benutzername
+- `terminal` (`CharField`) – Terminalkennung
+- `result` (`CharField`) – Ergebnis 
 ### `Usys_Config`
-Represents system configuration changes.
-**Fields:**
-- `log_type` (`CharField`) – Log type
-- `timestamp` (`DateTimeField`) – Time of change
-- `table` (`CharField`) – Affected table
-- `action` (`CharField`) – Action performed 
-- `key` (`CharField`) – identifier
-- `value` (`CharField`) – New or updated value
-- `condition` (`CharField`) –  condition
-- `terminal` (`CharField`) – Source terminal
-- `result` (`CharField`) – Result of the operation
+Erfasst Änderungen an der Systemkonfiguration.
+**Felder:**
+- `log_type` (`CharField`) – Typ des Log-Eintrags
+- `timestamp` (`DateTimeField`) – Zeitpunkt der Änderung
+- `table` (`CharField`) – Betroffene Tabelle
+- `action` (`CharField`) – Durchgeführte Aktion (z. B. update, insert)
+- `key` (`CharField`) – Identifier 
+- `value` (`CharField`) – Neuer oder geänderter Wert
+- `condition` (`CharField`) –  Bedingung
+- `terminal` (`CharField`) – Session
+- `result` (`CharField`) – Ergebnis 
 ### `UploadedLogFile`
-Represents a file uploaded for log analysis.
-**Fields:**
-- `filename` (`CharField`) – Name of the uploaded file
-- `file_hash` (`CharField`) – Unique hash for deduplication
-- `source` (`CharField`) – Origin system/context
-- `uploaded_by` (`CharField`) – Uploader identifier (optional)
-- `uploaded_at` (`DateTimeField`) – Upload timestamp
-- `status` (`CharField`) – Processing status
-
+Repräsentiert eine hochgeladene Logdatei zur Analyse.
+**Felder:**
+- `filename` (`CharField`) – Dateiname
+- `file_hash` (`CharField`) – Hash zur Erkennung von Duplikaten
+- `source` (`CharField`) – Herkunftssystem oder Kontext
+- `uploaded_by` (`CharField`) – Hochladender Benutzer (optional)
+- `uploaded_at` (`DateTimeField`) – Zeitstempel des Uploads
+- `status` (`CharField`) – Verarbeitungsstatus der Datei
 
 
 # **Incident Detector**
