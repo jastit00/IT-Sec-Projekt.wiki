@@ -56,10 +56,10 @@ Das Skript besteht aus zwei Hauptbereichen:
 `LogFileUploadView` – Upload und Verarbeitung
 
 Dieser View erlaubt das Hochladen einer `.log`-Datei über einen POST-Request. Die Datei wird temporär gespeichert und anschließend durch `Service process_log_file()` verarbeitet. Dabei werden relevante Informationen extrahiert (z. B. IP-Adresse, Benutzername, Zeitstempel).
-
+```
 uploaded_file = request.FILES.get('file') 
 source = request.data.get('source', 'unknown')
-
+```
 Die Datei wird nur akzeptiert, wenn sie auf `.log` endet. Bei erfolgreicher Verarbeitung wird ein Eintrag in UploadedLogFile gespeichert, inklusive Status (`success`/`error`), Quelle und Nutzerinfo.
 
 Fehler beim Parsen der Datei werden geloggt und an den Client mit einem `500`er-Status gemeldet.
