@@ -91,21 +91,21 @@ Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge.
 ```GET /api/logins/?start=2025-01-01&end=2025-03-01
 ```
 
-###`serializers.py`  
+#### `serializers.py`  
 Datenstrukturen für die API-Kommunikation
 
 In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbankobjekte in JSON übersetzt und wieder zurückkonvertiert werden – insbesondere beim Zugriff auf Logdaten über die API-Endpunkte.
 
 
-```class UserLoginSerializer(serializers.ModelSerializer):
+class UserLoginSerializer(serializers.ModelSerializer):
      class Meta:
         model = User_Login
-        fields = '__all__'```
+        fields = '__all__'
 
 → Gibt alle Felder des Modells User_Login als JSON zurück.
 → Wird z. B. im View processed_logins verwendet.
 
-### Risiken
+#### Risiken
 
 1)Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
 Mögliche DoS durch große Datei-Uploads
