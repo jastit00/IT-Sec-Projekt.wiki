@@ -88,15 +88,13 @@ Der Hash wird zusammen mit weiteren Metadaten (Dateiname, Benutzer, Upload-Zeitp
 
 Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge. Sie unterstützen optionale Filter über Zeiträume (start, end):
 
-```GET /api/logins/?start=2025-01-01&end=2025-03-01
-```
+```GET /api/logins/?start=2025-01-01&end=2025-03-01```
+
 
 #### `serializers.py`  
 Datenstrukturen für die API-Kommunikation
 
 In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbankobjekte in JSON übersetzt und wieder zurückkonvertiert werden – insbesondere beim Zugriff auf Logdaten über die API-Endpunkte.
-
-
 class UserLoginSerializer(serializers.ModelSerializer):
      class Meta:
         model = User_Login
