@@ -46,16 +46,16 @@ IT-Security-Projekt/
      __init__.py
 ```
 
-## Core Technologies
+## Technologien
 - **Python** – Programmiersprache 
 - **Django** – Web-Framework mit ORM zur Datenbankanbindung
 - **Django REST Framework** – Modul zur Umsetzung von RESTful-APIs und zur Verarbeitung von Anfragen
 - **PostgreSQL** – Relationale Datenbank zur Speicherung der Logdaten 
 - **dotenv** – Verwaltung von Umgebungsvariablen
 
-|Library|Purpose|
+|Bibliothek|Zweck|
 |---|---|
-|`Django`|Core backend framework|
+|`Django`|Zentrales Backend-Framework|
 |`djangorestframework`|API handling (serializers, views, requests)|
 |`django-cors-headers`|Cross-Origin Resource Sharing (CORS) support|
 |`psycopg2-binary`|PostgreSQL adapter for Django|
