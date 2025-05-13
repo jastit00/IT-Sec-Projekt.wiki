@@ -56,19 +56,19 @@ IT-Security-Projekt/
 |Bibliothek|Zweck|
 |---|---|
 |`Django`|Zentrales Backend-Framework|
-|`djangorestframework`|API handling (serializers, views, requests)|
-|`django-cors-headers`|Cross-Origin Resource Sharing (CORS) support|
-|`psycopg2-binary`|PostgreSQL adapter for Django|
-|`re`|Regular expression support (log parsing)|
-|`datetime`|Date and time operations|
-|`timezone`|Timezone-aware datetime handling|
-|`os`|File and path manipulation|
-|`logging`|Logging and debugging|
-|`tempfile`|Temporary file creation (uploads, tests)|
-|`python-dotenv`|Environment variable handling|
+|`djangorestframework`|API-Anfragen (Serialisierung, Views, Request-Handling)|
+|`django-cors-headers`|Unterstützung für Cross-Origin Resource Sharing (CORS)|
+|`psycopg2-binary`|PostgreSQL-Adapter für die Anbindung von Django an die Datenbank|
+|`re`|Reguläre Ausdrücke|
+|`datetime`|Operationen mit Datum ind Uhrzeit|
+|`timezone`|Zeitstempel-Verarbeitung|
+|`os`|Dateisystem- und Pfadoperationen|
+|`logging`|Logging und Debugging|
+|`tempfile`|Erzeugung temporärer Dateien|
+|`python-dotenv`|Einbindung und Verwaltung von Umgebungsvariablen|
 
-## CORS Settings
-To allow cross-origin requests from the Angular frontend:
+## CORS-Einstellungen
+Die Middleware django-cors-headers wurde integriert um Cross-Origin-Anfragen vom Angular-Frontend zuzulassen:
 
 ```python
 CORS_ALLOWED_ORIGINS = [
@@ -77,8 +77,8 @@ CORS_ALLOWED_ORIGINS = [
 ]
 ```
 
-## Database Settings
-Sensitive database credentials are stored in a `.env` file and accessed in `settings.py`:
+## Datenbank Einstellungen
+Zugangsdaten zur Datenbank werden nicht direkt im Quellcode hinterlegt, sondern sicher in einer .env-Datei gespeichert. Diese Variablen werden in settings.py mit os.environ.get() geladen. 
 
 ```python
 DATABASES = {
