@@ -46,15 +46,11 @@ In diesem Skript werden die API-Endpunkte definiert, mit denen Log-Dateien hochg
 
 Aufbau:
 Das Skript besteht aus zwei Hauptbereichen:
-
     1)Upload-Logik über LogFileUploadView
     2)Read-Only-Endpoints zur Abfrage verarbeiteter Daten:
           Benutzer-Logins
-
           Konfigurationsänderungen
-
           Sicherheitsvorfälle
-        
           ...
 
 `LogFileUploadView` – Upload und Verarbeitung
@@ -100,13 +96,9 @@ In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbanko
 
 
 Das Skript enthält die Klassen, je für ein Datenmodell:
-
     UserLoginSerializer: Für Login-Ereignisse
-
     UserLogoutSerializer: Für Logout-Ereignisse
-
     UsysConfigSerializer: Für Konfigurationsänderungen
-
     LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
 
 
