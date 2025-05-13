@@ -93,14 +93,14 @@ DATABASES = {
 }
 ```
 
-## Project Setup
+## Projektsetup
 
-| Command                           | Description                                    |
+| Befehl                            | Beschreibung                                   |
 | --------------------------------- | ---------------------------------------------- |
-| `python manage.py flush`          | Deletes all data from the database             |
-| `python manage.py makemigrations` | Creates migration files based on model changes |
-| `python manage.py migrate`        | Applies migrations to the database             |
-| `python manage.py runserver`      | Starts the development server                  |
+| `python manage.py flush`          | Löscht alle Daten aus der Datenbank            |
+| `python manage.py makemigrations` | Erstellt Migrationsdateien basierend auf Änderungen an den Datenmodellen |
+| `python manage.py migrate`        | Führt die Migrationen aus und aktualisiert die Datenbankstruktur entsprechend             |
+| `python manage.py runserver`      | Startet den Django-Webserver                  |
 
 ## Testing
 Unit tests are located in:
