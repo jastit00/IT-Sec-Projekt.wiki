@@ -91,19 +91,17 @@ Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge.
 ```GET /api/logins/?start=2025-01-01&end=2025-03-01
 ```
 
-### serializers.py – Datenstrukturen für die API-Kommunikation
+###`serializers.py`  
+Datenstrukturen für die API-Kommunikation
 
 In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbankobjekte in JSON übersetzt und wieder zurückkonvertiert werden – insbesondere beim Zugriff auf Logdaten über die API-Endpunkte.
 
 
-
-
-```
-class UserLoginSerializer(serializers.ModelSerializer):
+```class UserLoginSerializer(serializers.ModelSerializer):
      class Meta:
         model = User_Login
-        fields = '__all__'
-```
+        fields = '__all__'```
+
 → Gibt alle Felder des Modells User_Login als JSON zurück.
 → Wird z. B. im View processed_logins verwendet.
 
