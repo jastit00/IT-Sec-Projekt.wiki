@@ -10,7 +10,7 @@ Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahi
 ---
 
 ### Beschreibung
-Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind `models.py` und `views.py`.
+Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind `models.py`,  `serializers.py` und `views.py`.
 
 #### `models.py`
 In diesem Skript werden die ORM-Modelle definiert, welche alle relevanten Attribute enthalten, die aus der Logdatei extrahiert werden sollen (z.B. Timestamp, IP-Adresse, Benutzername, etc.). Dies ermöglicht eine strukturierte Speicherung und spätere Analyse der Logdaten.
@@ -42,10 +42,47 @@ Die Extraktion der Informationen erfolgt mittels regulärer Ausdrücke (Regex). 
 
 #### `views.py`
 
-In diesem Skript ist die API-Schnittstelle zum Hochladen von Logdateien definiert.
+In diesem Skript werden die API-Endpunkte definiert, mit denen Log-Dateien hochgeladen, verarbeitet und analysierte Daten aus der Datenbank abgerufen werden können. Diese Endpunkte nutzen Django REST Framework (DRF) und greifen auf die Modelle der Log-Verarbeitung (log_processor) und der Vorfallserkennung (incident_detector) zu.
 
----
+Das Skript besteht aus zwei Hauptbereichen:
+
+    1)Upload-Logik über LogFileUploadView
+    2)Read-Only-Endpoints zur Abfrage verarbeiteter Daten:
+
+        Benutzer-Logins
+
+        Konfigurationsänderungen
+
+        Sicherheitsvorfälle
+        
+        ...
+
+LogFileUploadView – Upload und Verarbeitung
+
+Dieser View erlaubt das Hochladen einer .log-Datei über einen POST-Request. Die Datei wird temporär gespeichert und anschließend durch den Service process_log_file() verarbeitet. Dabei werden relevante Informationen extrahiert (z. B. IP-Adresse, Benutzername, Zeitstempel).
+
+               ```uploaded_file = request.FILES.get('file') 
+                source = request.data.get('source', 'unknown')```
+
+Die Datei wird nur akzeptiert, wenn sie auf .log endet. Bei erfolgreicher Verarbeitung wird ein Eintrag in UploadedLogFile gespeichert, inklusive Status (success/error), Quelle und Nutzerinfo.
+
+Fehler beim Parsen der Datei werden geloggt und an den Client mit einem 500er-Status zurückgegeben.
+
+
+               ```uploaded_file = request.FILES.get('file') 
+                source = request.data.get('source', 'unknown')```
+
+processed_logins, processed_config_changes, processed_incidents ...
+
+Diese Endpunkte sind GET-APIs zur Abfrage der analysierten Datenbankeinträge. Sie unterstützen optionale Filter über Zeiträume (start, end):
+
+GET /api/logins/?start=2025-01-01&end=2025-03-01
+
+
 
 ### Risiken
 
-Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
+1)Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
+Mögliche DoS durch große Datei-Uploads
+2)Ein Angreifer könnte durch wiederholtes Hochladen großer Dateien die Serverressourcen auslasten (Diskspace, CPU).
+ Empfehlung: Upload-Größe begrenzen
