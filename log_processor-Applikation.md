@@ -42,43 +42,78 @@ Die Extraktion der Informationen erfolgt mittels regulärer Ausdrücke (Regex). 
 
 #### `views.py`
 
-In diesem Skript werden die API-Endpunkte definiert, mit denen Log-Dateien hochgeladen, verarbeitet und analysierte Daten aus der Datenbank abgerufen werden können. Diese Endpunkte nutzen Django REST Framework (DRF) und greifen auf die Modelle der Log-Verarbeitung (log_processor) und der Vorfallserkennung (incident_detector) zu.
+In diesem Skript werden die API-Endpunkte definiert, mit denen Log-Dateien hochgeladen, verarbeitet und analysierte Daten aus der Datenbank abgerufen werden können. Diese Endpunkte nutzen Django REST Framework (DRF) und greifen auf die Modelle der Log-Verarbeitung  `(log_processor)` und der Vorfallserkennung `(incident_detector)` zu.
 
+Aufbau:
 Das Skript besteht aus zwei Hauptbereichen:
 
     1)Upload-Logik über LogFileUploadView
     2)Read-Only-Endpoints zur Abfrage verarbeiteter Daten:
+          Benutzer-Logins
 
-        Benutzer-Logins
+          Konfigurationsänderungen
 
-        Konfigurationsänderungen
-
-        Sicherheitsvorfälle
+          Sicherheitsvorfälle
         
-        ...
+          ...
 
-LogFileUploadView – Upload und Verarbeitung
+`LogFileUploadView` – Upload und Verarbeitung
 
-Dieser View erlaubt das Hochladen einer .log-Datei über einen POST-Request. Die Datei wird temporär gespeichert und anschließend durch den Service process_log_file() verarbeitet. Dabei werden relevante Informationen extrahiert (z. B. IP-Adresse, Benutzername, Zeitstempel).
-
-               ```uploaded_file = request.FILES.get('file') 
-                source = request.data.get('source', 'unknown')```
-
-Die Datei wird nur akzeptiert, wenn sie auf .log endet. Bei erfolgreicher Verarbeitung wird ein Eintrag in UploadedLogFile gespeichert, inklusive Status (success/error), Quelle und Nutzerinfo.
-
-Fehler beim Parsen der Datei werden geloggt und an den Client mit einem 500er-Status zurückgegeben.
-
+Dieser View erlaubt das Hochladen einer `.log`-Datei über einen POST-Request. Die Datei wird temporär gespeichert und anschließend durch `Service process_log_file()` verarbeitet. Dabei werden relevante Informationen extrahiert (z. B. IP-Adresse, Benutzername, Zeitstempel).
 
                ```uploaded_file = request.FILES.get('file') 
                 source = request.data.get('source', 'unknown')```
 
-processed_logins, processed_config_changes, processed_incidents ...
+Die Datei wird nur akzeptiert, wenn sie auf `.log` endet. Bei erfolgreicher Verarbeitung wird ein Eintrag in UploadedLogFile gespeichert, inklusive Status (`success`/`error`), Quelle und Nutzerinfo.
 
-Diese Endpunkte sind GET-APIs zur Abfrage der analysierten Datenbankeinträge. Sie unterstützen optionale Filter über Zeiträume (start, end):
-
-GET /api/logins/?start=2025-01-01&end=2025-03-01
+Fehler beim Parsen der Datei werden geloggt und an den Client mit einem `500`er-Status gemeldet.
 
 
+
+Datei-Integrität durch SHA256-Hash
+
+Beim Hochladen einer Log-Datei wird ein SHA256-Hashwert des Inhalts berechnet. Dies geschieht direkt beim Schreiben in ein temporäres Verzeichnis:
+
+```hasher = hashlib.sha256()
+for chunk in uploaded_file.chunks():
+    hasher.update(chunk)
+    temp_file.write(chunk)
+file_hash = hasher.hexdigest()
+```
+Zweck:
+Vermeidung von Duplikaten. Vor dem Speichern wird geprüft, ob eine Datei mit identischem Inhalt (gleicher Hash) bereits existiert:
+```
+if UploadedLogFile.objects.filter(file_hash=file_hash).exists():
+    return Response({"status": "error", "message": "Diese Datei wurde bereits hochgeladen."}, ...)```
+Der Hash wird zusammen mit weiteren Metadaten (Dateiname, Benutzer, Upload-Zeitpunkt, Status) im UploadedLogFile-Modell gespeichert und über den Serializer bereitgestellt.
+
+`processed_logins`, `processed_config_changes`, `processed_incidents` ...
+
+Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge. Sie unterstützen optionale Filter über Zeiträume (start, end):
+
+```GET /api/logins/?start=2025-01-01&end=2025-03-01```
+
+`serializers.py` – Datenstrukturen für die API-Kommunikation
+
+In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbankobjekte in JSON übersetzt und wieder zurückkonvertiert werden – insbesondere beim Zugriff auf Logdaten über die API-Endpunkte.
+
+Das Skript enthält die Klassen, je für ein Datenmodell:
+
+    UserLoginSerializer: Für Login-Ereignisse
+
+    UserLogoutSerializer: Für Logout-Ereignisse
+
+    UsysConfigSerializer: Für Konfigurationsänderungen
+
+    LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
+    ...
+
+  ```class UserLoginSerializer(serializers.ModelSerializer):
+     class Meta:
+        model = User_Login
+        fields = '__all__'```
+→ Gibt alle Felder des Modells User_Login als JSON zurück.
+→ Wird z. B. im View processed_logins verwendet.
 
 ### Risiken
 
