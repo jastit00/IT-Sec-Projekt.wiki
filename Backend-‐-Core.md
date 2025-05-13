@@ -78,7 +78,7 @@ CORS_ALLOWED_ORIGINS = [
 ```
 
 ## Datenbank Einstellungen
-Zugangsdaten zur Datenbank werden nicht direkt im Quellcode hinterlegt, sondern sicher in einer .env-Datei gespeichert. Diese Variablen werden in settings.py mit os.environ.get() geladen. 
+Zugangsdaten zur Datenbank werden nicht direkt im Quellcode hinterlegt, sondern sicher in einer `.env`-Datei gespeichert. Diese Variablen werden in `settings.py` mit `os.environ.get()` geladen. 
 
 ```python
 DATABASES = {
