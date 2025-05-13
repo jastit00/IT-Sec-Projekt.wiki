@@ -108,9 +108,10 @@ Das Skript enthält die Klassen, je für ein Datenmodell:
     UsysConfigSerializer: Für Konfigurationsänderungen
 
     LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
-    ...
 
- ```class UserLoginSerializer(serializers.ModelSerializer):
+
+```
+class UserLoginSerializer(serializers.ModelSerializer):
      class Meta:
         model = User_Login
         fields = '__all__'
