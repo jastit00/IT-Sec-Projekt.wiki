@@ -50,7 +50,7 @@ IT-Security-Projekt/
 - **Python** – Programming language
 - **Django** – Web framework and ORM
 - **Django REST Framework** – API serialization and request handling
-- **PostgreSQL** – Recommended database backend (SQLite for development)
+- **PostgreSQL** – Recommended database backend 
 - **dotenv** – Environment variable management
 
 |Library|Purpose|
