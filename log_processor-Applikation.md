@@ -118,6 +118,5 @@ LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
 #### Risiken
 
 1)Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
-Mögliche DoS durch große Datei-Uploads
-2)Ein Angreifer könnte durch wiederholtes Hochladen großer Dateien die Serverressourcen auslasten (Diskspace, CPU).
- Empfehlung: Upload-Größe begrenzen
+2)Ein Angreifer könnte durch wiederholtes Hochladen großer Dateien die Serverressourcen (CPU, Diskspace) auslasten.
+→ Empfehlung: Upload-Größe begrenzen und Dateityp validieren.
