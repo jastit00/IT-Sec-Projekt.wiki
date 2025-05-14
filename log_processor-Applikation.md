@@ -83,11 +83,50 @@ if UploadedLogFile.objects.filter(file_hash=file_hash).exists():
 ```
 Der Hash wird zusammen mit weiteren Metadaten (Dateiname, Benutzer, Upload-Zeitpunkt, Status) im UploadedLogFile-Modell gespeichert und über den Serializer bereitgestellt.
 
-`processed_logins`, `processed_config_changes`, `processed_incidents` ...
+`processed_logins`, `processed_config_changes`, `processed_incidents`, ...
 
-Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge. Sie unterstützen optionale Filter über Zeiträume (start, end):
+Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge. Sie unterstützen optional Filter über Zeiträume (start, end):
 
 ```GET /api/logins/?start=2025-01-01&end=2025-03-01```
+
+
+`unified_event_log` Dieser Endpunkt /api/unified-log/ gibt alle Ereignisse (Logins, Logouts, Incidents, Config-Changes) zusammengefasst in einer sortierten Liste zurück.
+
+```
+Vereinheitlichte Struktur für alle Events
+
+Jedes Event erhält ein zusätzliches Feld:
+
+    event_type (z. B. `"login"`, `"incident"`, `"config"`)
+
+    severity (z. B. `"normal"`, `"warning"`, `"critical"`)
+
+Einheitliches JSON-Format für alle Ereignisarten
+```
+for entry in login_data:
+    entry['event_type'] = 'login'
+    entry['severity'] = 'normal' if entry.get('result') == 'success' else 'warning'
+
+```
+Rückgabe ist sortiert:
+Die Liste wird nach Zeitstempel sortiert, und zwar von neu nach alt (absteigend):
+```
+sorted_events = sorted(
+    filtered_events,
+    key=lambda x: x.get('timestamp') or '0000-00-00T00:00:00',
+    reverse=True
+)
+```
+Zusätzliche Hilfsfunktion:
+
+```
+def filter_fields(data, fields_to_keep):
+    return [{k: item[k] for k in fields_to_keep if k in item} for item in data]
+
+```
+Vorteil:
+Clients erhalten mit einem einzigen API-Aufruf einen kompletten Überblick über alle sicherheitsrelevanten Ereignisse, zeitlich geordnet.
+
 
 
 #### `serializers.py`  
