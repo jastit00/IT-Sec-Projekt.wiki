@@ -142,6 +142,7 @@ UserLogoutSerializer: Für Logout-Ereignisse
 UsysConfigSerializer: Für Konfigurationsänderungen
 
 LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
+
 ...
 
  ```
