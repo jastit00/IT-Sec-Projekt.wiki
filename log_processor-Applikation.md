@@ -135,15 +135,13 @@ In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbanko
 
 Das Skript enthält die Klassen, je für ein Datenmodell:
 
-UserLoginSerializer: Für Login-Ereignisse
+| Serializer-Klasse         | Zweck                                         |
+|---------------------------|-----------------------------------------------|
+| `UserLoginSerializer`     | Für Login‑Ereignisse                          |
+| `UserLogoutSerializer`    | Für Logout‑Ereignisse                         |
+| `UsysConfigSerializer`    | Für Konfigurationsänderungen                  |
+| `LogFileSerializer`       | Für den Upload‑Vorgang von Log‑Dateien       |
 
-UserLogoutSerializer: Für Logout-Ereignisse
-
-UsysConfigSerializer: Für Konfigurationsänderungen
-
-LogFileSerializer: Für den Upload-Vorgang von Log-Dateien
-
-...
 
  ```
 class Meta:
