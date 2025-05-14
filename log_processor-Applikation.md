@@ -93,7 +93,6 @@ Diese Endpunkte sind `GET`-APIs zur Abfrage der analysierten Datenbankeinträge.
 
 `unified_event_log` Dieser Endpunkt /api/unified-log/ gibt alle Ereignisse (Logins, Logouts, Incidents, Config-Changes) zusammengefasst in einer sortierten Liste zurück.
 
-```
 Vereinheitlichte Struktur für alle Events
 
 Jedes Event erhält ein zusätzliches Feld:
@@ -107,7 +106,6 @@ Einheitliches JSON-Format für alle Ereignisarten
 for entry in login_data:
     entry['event_type'] = 'login'
     entry['severity'] = 'normal' if entry.get('result') == 'success' else 'warning'
-
 ```
 Rückgabe ist sortiert:
 Die Liste wird nach Zeitstempel sortiert, und zwar von neu nach alt (absteigend):
