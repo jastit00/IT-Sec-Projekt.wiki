@@ -170,9 +170,11 @@ urlpatterns = [
 App-URLs (`log_processor/urls.py`)
 
 Hier sind die spezifischen API-Endpunkte der Applikation log_processor definiert:
+
+```
 from django.urls import path
 from . import views
-```
+
 urlpatterns = [
     path('logfiles/', views.LogFileUploadView.as_view(), name='upload-log-file'),
     path('logfiles/processed-logins/', views.processed_logins, name='processed-logins'),
