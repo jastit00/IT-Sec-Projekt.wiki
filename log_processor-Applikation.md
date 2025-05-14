@@ -172,27 +172,14 @@ App-URLs (`log_processor/urls.py`)
 Hier sind die spezifischen API-Endpunkte der Applikation log_processor definiert:
 from django.urls import path
 from . import views
-
+```
 urlpatterns = [
     path('logfiles/', views.LogFileUploadView.as_view(), name='upload-log-file'),
     path('logfiles/processed-logins/', views.processed_logins, name='processed-logins'),
     path('logfiles/config_changes/', views.processed_config_changes, name='processed-config-changes'),
     path('logfiles/incidents/', views.processed_incidents, name='processed-incidents'),
     path('logfiles/unified_event_log/', views.unified_event_log, name='unified_event_log'),
-]
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Endpunkt | Methode | Beschreibung
--- | -- | --
-/api/logfiles/ | POST | Hochladen einer Log-Datei
-/api/logfiles/processed-logins/ | GET | Liste verarbeiteter Login-Ereignisse
-/api/logfiles/config_changes/ | GET | Liste erkannter Konfigurationsänderungen
-/api/logfiles/incidents/ | GET | Liste identifizierter Sicherheitsvorfälle
-/api/logfiles/unified_event_log/ | GET | 🔄 Kombinierter Event-Log (Login, Logout, ...)
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+```
 
 #### Risiken
 
