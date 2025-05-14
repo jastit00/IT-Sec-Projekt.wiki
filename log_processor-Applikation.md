@@ -188,7 +188,7 @@ urlpatterns = [
 | `/api/logfiles/processed-logins/`  | GET     | Liste verarbeiteter Login‑Ereignisse           |
 | `/api/logfiles/config_changes/`    | GET     | Liste erkannter Konfigurationsänderungen       |
 | `/api/logfiles/incidents/`         | GET     | Liste identifizierter Sicherheitsvorfälle      |
-| `/api/logfiles/unified_event_log/` | GET     | 🔄 Kombinierter Event‑Log (Login, Logout, …)   |
+| `/api/logfiles/unified_event_log/` | GET     | Kombinierter Event‑Log (Login, Logout, …)   |
 
 #### Risiken
 
