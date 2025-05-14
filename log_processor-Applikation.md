@@ -69,7 +69,8 @@ Datei-Integrität durch SHA256-Hash
 
 Beim Hochladen einer Log-Datei wird ein SHA256-Hashwert des Inhalts berechnet. Dies geschieht direkt beim Schreiben in ein temporäres Verzeichnis:
 
-```hasher = hashlib.sha256()
+```
+hasher = hashlib.sha256()
 for chunk in uploaded_file.chunks():
     hasher.update(chunk)
     temp_file.write(chunk)
