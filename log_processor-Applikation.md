@@ -182,6 +182,13 @@ urlpatterns = [
     path('logfiles/incidents/', views.processed_incidents, name='processed-incidents'),
     path('logfiles/unified_event_log/', views.unified_event_log, name='unified_event_log'),
 ```
+| Endpunkt                            | Methode | Beschreibung                                   |
+|------------------------------------|---------|-----------------------------------------------|
+| `/api/logfiles/`                   | POST    | Hochladen einer Log‑Datei                      |
+| `/api/logfiles/processed-logins/`  | GET     | Liste verarbeiteter Login‑Ereignisse           |
+| `/api/logfiles/config_changes/`    | GET     | Liste erkannter Konfigurationsänderungen       |
+| `/api/logfiles/incidents/`         | GET     | Liste identifizierter Sicherheitsvorfälle      |
+| `/api/logfiles/unified_event_log/` | GET     | 🔄 Kombinierter Event‑Log (Login, Logout, …)   |
 
 #### Risiken
 
