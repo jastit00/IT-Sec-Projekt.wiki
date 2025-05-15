@@ -163,5 +163,14 @@ Repräsentiert eine hochgeladene Logdatei zur Analyse.
 - `uploaded_at` (`DateTimeField`) – Zeitstempel des Uploads
 - `status` (`CharField`) – Verarbeitungsstatus der Datei
 
+### `NetfilterPkt`
+Repräsentiert eine Netzwerkpaket-Protokollzeile.
+**Felder:**
+- `log_type` (`CharField`) – Typ des Log-Eintrags
+- `timestamp` (`DateTimeField`) – Zeitpunkt 
+- `source_ip` (`GenericIPAddressField`) – Quell-IP-Adresse des Pakets
+- `destination_ip` (`GenericIPAddressField`) – Ziel-IP-Adresse des Pakets
+- `protocol` (`CharField`) – Transportprotokoll als Text (z. B. `"TCP"`, `"UDP"`)
+
 
 # **Incident Detector**
