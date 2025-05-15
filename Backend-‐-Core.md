@@ -183,3 +183,14 @@ Repräsentiert einen erkannten Incident, inklusive Kontextinformationen.
 - `username` (`CharField`) – Benutzername, dem der Vorfall zugeordnet ist
 - `ip_address` (`GenericIPAddressField`) – IP, dem der Vorfall zugeordnet ist
 - `reason` (`TextField`) – Beschreibung der Erkennung
+
+### `Related_Log`
+Verknüpft einen `Incident` mit zugehörigen Logeinträgen. Unterstützt Referenzen auf unterschiedliche Logtypen (z. B. `User_Login`, `Usys_Config`, ...).
+**Felder:**
+- `incident` (`ForeignKey` zu `Incident`) – Zugehöriger Sicherheitsvorfall
+- `user_login` (`ForeignKey` zu `User_Login`, optional) – Referenz auf einen Login-Logeintrag 
+- `usys_config` (`ForeignKey` zu `Usys_Config`, optional) – Referenz auf eine Systemkonfigurationsänderung 
+    
+
+Nur einer der Felder `user_login` oder `usys_config` ist normalerweise gesetzt.
+
