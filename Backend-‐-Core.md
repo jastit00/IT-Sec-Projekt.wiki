@@ -174,3 +174,12 @@ Repräsentiert eine Netzwerkpaket-Protokollzeile.
 
 
 # **Incident Detector**
+## ORM Modelle (`incident_detector/models.py`)
+
+### `Incident`
+Repräsentiert einen erkannten Incident, inklusive Kontextinformationen.
+**Felder:**
+- `timestamp` (`DateTimeField`) – Zeitpunkt des Vorfalls
+- `username` (`CharField`) – Benutzername, dem der Vorfall zugeordnet ist
+- `ip_address` (`GenericIPAddressField`) – IP, dem der Vorfall zugeordnet ist
+- `reason` (`TextField`) – Beschreibung der Erkennung
