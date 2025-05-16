@@ -40,7 +40,7 @@ Wenn der entsprehende `USER_LOGIN` gefunden wird, wird die IP-Addresse extrahier
 Ein `Incident` wird generiert, wenn dies noch nicht in der Datenbank existiert. Dabei werden die Informationen aus den `CONFIG_CHANGE` als auch von den `USER_LOGIN` reingeschreiben.
 Noch dazu wird ein `Related_Log` Eintrag gemacht, welches den `CONFIG_CHANGE` und den `Incident` verbindet und letztlich wird der Counter `critical_config_incidents_created` hochgezählt.
 
-### `detect_bruteforce()`
+#### `detect_bruteforce()`
 Die Funktion erkennt Brute-Force Angriffe aus die Einträge in der Datebank und krekiert ein `Incident` und ein `Related_Log` wenn ein Angriff vorliegt.
 
 Die Funktion kann in zwei logische Teile geteilt werden: das Klassifizieren und das Überprüfen. Noch dazu hat die Funktion ein Dictionary `login_attempts_by_user_ip_address`, welche all die Login Versuche von einen Account speichert, und ein Counter `bruteforce_incidents_created`.
@@ -59,7 +59,7 @@ Wenn kein `Incident` vorlag, wird den Zeitfenster um eins verschoben und nochmal
 Wenn entweder die `USER_LOGIN` Liste die minimale Länge nicht hat oder wenn in der ganze Liste kein `Incident` gefunden wurde, wird zum nächsten Element in `login_attempst_by_user_ip_address` iteriert.
 
 
-### `detect_concurrent_logins()`
+#### `detect_concurrent_logins()`
 Die Funktion erkennt zeitgleiche Logins aus den Einträge in der Datenbank und kreiert ein `Incident` als auch ein `Related_Log`.
 
 Die Funktion `detect_concurrent_logins()` hat zwei Hauptteile. Zuerst liest es aus der Datenbank alle erfolgreiche Logins raus und danach sucht es nach den Logout zu diesen Login.
