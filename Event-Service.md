@@ -4,7 +4,7 @@
 
 Der Event Service verwaltet Sicherheitsereignisse und bietet folgende Hauptfunktionen:
 
-- Kategorisierung nach Schweregrad (Critical, Warning, Normal) mit näheren Beschreibungenf
+- Kategorisierung nach Schweregrad (Critical, Warning, Normal) mit näheren Beschreibungen
 - Filterung und Suche in Event-Daten
 - Sortierung nach verschiedenen Kriterien
 - IP-Adress-Extraktion und -Darstellung
