@@ -6,13 +6,9 @@ Autor: Michaja Hummel
 
 ### Motivation
 
-Warum soll dieses Modul umgesetzt werden? 
-Welche User-Stories werden implementiert?
-Welche Technologie wurde gewählt und wieso?
+This module is needed to handle different dashboard presets through the preset ID.
+The 4. User Story is implemented through this service in combination with the ChartVisibility service.
 
-### Terminologie
-
-evtl Erklären von Fachbegriffen, intern genutzte Begriffe welche zum Verständnis wichtig sind
 
 ## Technische Beschreibung
 
