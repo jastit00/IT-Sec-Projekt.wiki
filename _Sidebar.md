@@ -5,7 +5,6 @@
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Muster-Modulartikel">Muster Modul</a></li>
     </ul>
 </li>
-
 <ul>
   <li>Wiki articles
     <ul>
