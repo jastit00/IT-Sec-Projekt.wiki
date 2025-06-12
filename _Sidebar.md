@@ -4,7 +4,8 @@
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Entwicklungsprozess">Entwicklungsprozess</a></li>
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Muster-Modulartikel">Muster Modul</a></li>
     </ul>
-</li>
+  </li>
+</ul>
 <ul>
   <li>Wiki articles
     <ul>
@@ -19,7 +20,8 @@
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/incident_detector-Applikation">Incident Detector</a></li>
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/log_processor-Applikation">Log Processor</a></li>
     </ul>
-</li>
+  </li>
+</ul>
 
 <li>Modulhandbuch
     <ul>
