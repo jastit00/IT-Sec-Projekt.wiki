@@ -1,8 +1,8 @@
 # Modul: Preset ID Service
 
-Autor: Michaja Hummel
+Author: Michaja Hummel
 
-## Einführung
+## Introduction
 
 ### Motivation
 
@@ -10,11 +10,10 @@ This module is needed to handle different dashboard presets through the preset I
 The 4. User Story is implemented through this service in combination with the ChartVisibility service.
 
 
-## Technische Beschreibung
+## Technical description
 
-Wie funktioniert das Modul?
-Graphen mit Draw.io
-Input/Output, Schnittstellen 
+The module uses an observable that can be subscribed to.
+With a getter and setter method the preset ID can be get or set.
 
 ## 
 
