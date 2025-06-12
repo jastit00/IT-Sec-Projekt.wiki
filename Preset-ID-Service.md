@@ -5,7 +5,6 @@ Autor: Michaja Hummel
 ## Einführung
 
 ### Motivation
-
 This module is needed to handle different dashboard presets through the preset ID.
 The 4. User Story is implemented through this service in combination with the ChartVisibility service.
 
