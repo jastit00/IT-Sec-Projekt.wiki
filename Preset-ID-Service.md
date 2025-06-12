@@ -6,19 +6,18 @@ Author: Michaja Hummel
 
 ### Motivation
 
-This module is needed to handle different dashboard presets through the preset ID.
-The 4. User Story is implemented through this service in combination with the ChartVisibility service.
+This module is responsible for managing various dashboard presets via a preset ID. It implements User Story 4, in combination with the ChartVisibility service.
 
 
 ## Technical description
 
-The module uses an observable that can be subscribed to.
-With a getter and setter method the preset ID can be get or set.
+The module exposes an observable that allows subscribers to react to changes. It also provides getter and setter methods to retrieve or update the current preset ID.
 
 ## 
 
-Welchen Einfluss hat das Modul auf das Gesamtsystem?
 
-## Risiken
+## Risks
 
-Welche Risiken könnten durch das Modul verursacht werden?
+1. It depends on RxJS: if not properly updated, it could lead to errors or unexpected behavior.
+2. Inconsitant state: if multiple components or services update the preset ID at the same time a race condition may occur.
+3. Memory Leak: if components or services are not properly unsubscribed from the preset Id observable.
