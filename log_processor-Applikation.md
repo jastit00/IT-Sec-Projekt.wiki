@@ -66,6 +66,13 @@ Dieses Verzeichnis `services/` enthält die Kernlogik zur Verarbeitung und Analy
   - Temporäres Speichern der hochgeladenen Datei  
   - Berechnung eines SHA256-Hashes zur Duplikat-Erkennung  
   - Prüfung, ob eine Datei mit gleichem Hash bereits existiert (verhindert doppelte Verarbeitung)  
+```
+hasher = hashlib.sha256()
+for chunk in uploaded_file.chunks():
+    hasher.update(chunk)
+    temp_file.write(chunk)
+file_hash = hasher.hexdigest()
+```
   - Aufruf von `process_log_file()` aus `log_parser.py` zur eigentlichen Logverarbeitung  
   - Speicherung von Upload-Metadaten und Status (z. B. Anzahl erstellter Einträge, erkannte Incidents) in der Datenbank  
   - Sicheres Löschen der temporären Datei nach Verarbeitung  
