@@ -22,7 +22,6 @@ Die Applikation  ist modular aufgebaut und besteht aus Python Skripten. Die Skri
       - log_uploader.py
       - utils.py
     - urls.py
-  - incident_detector/
     - models.py
     - views.py
 
