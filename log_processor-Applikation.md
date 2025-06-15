@@ -9,7 +9,7 @@ Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahi
 ---
 
 ### Beschreibung
-Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind `models.py`,  `serializers.py` und `views.py`.
+Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind  `services`,`models.py`,  `serializers.py` und `views`.
 
 #### `models.py`
 In diesem Skript werden die ORM-Modelle definiert, welche alle relevanten Attribute enthalten, die aus der Logdatei extrahiert werden sollen (z.B. Timestamp, IP-Adresse, Benutzername, etc.). Dies ermöglicht eine strukturierte Speicherung und spätere Analyse der Logdaten.
