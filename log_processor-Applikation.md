@@ -24,7 +24,12 @@ Die Applikation  ist modular aufgebaut und besteht aus Python Skripten. Die Skri
     - urls.py
     - models.py
     - views.py
-
+   ├── upload.py
+    ├── analytics.py
+    ├── config.py
+    ├── unified_log.py
+    ├── utils.py
+    └── validation.py
       
 #### `models.py`
 In diesem Skript werden die ORM-Modelle definiert, welche alle relevanten Attribute enthalten, die aus der Logdatei extrahiert werden sollen (z.B. Timestamp, IP-Adresse, Benutzername, etc.). Dies ermöglicht eine strukturierte Speicherung und spätere Analyse der Logdaten.
