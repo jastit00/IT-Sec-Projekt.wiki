@@ -66,6 +66,7 @@ Dieses Verzeichnis `services/` enthält die Kernlogik zur Verarbeitung und Analy
   - Temporäres Speichern der hochgeladenen Datei  
   - Berechnung eines SHA256-Hashes zur Duplikat-Erkennung  
   - Prüfung, ob eine Datei mit gleichem Hash bereits existiert (verhindert doppelte Verarbeitung)  
+
 ```
 hasher = hashlib.sha256()
 for chunk in uploaded_file.chunks():
@@ -73,6 +74,14 @@ for chunk in uploaded_file.chunks():
     temp_file.write(chunk)
 file_hash = hasher.hexdigest()
 ```
+
+#### Zweck der Hash-Funktion:
+
+- **Duplikatsvermeidung**: Vor dem Speichern wird geprüft, ob eine Datei mit identischem Inhalt (gleicher Hash) bereits existiert
+- **Streaming-Verarbeitung**: Große Dateien werden chunkweise verarbeitet, um Memory-Overflow zu vermeiden
+- **Integrität**: Der Hash dient als Fingerprint für die Datei-Integrität
+
+
   - Aufruf von `process_log_file()` aus `log_parser.py` zur eigentlichen Logverarbeitung  
   - Speicherung von Upload-Metadaten und Status (z. B. Anzahl erstellter Einträge, erkannte Incidents) in der Datenbank  
   - Sicheres Löschen der temporären Datei nach Verarbeitung  
@@ -166,7 +175,7 @@ Das Views-System besteht aus sechs Hauptbereichen:
 
 Dieser View erlaubt das Hochladen einer `.log`-Datei über einen POST-Request. Die Datei wird temporär gespeichert und anschließend durch den Service `handle_uploaded_log_file()` verarbeitet. Dabei werden relevante Informationen extrahiert (z. B. IP-Adresse, Benutzername, Zeitstempel).
 
-```python
+```
 uploaded_file = request.FILES.get('file') 
 source = request.data.get('source', 'unknown')
 # Authentifizierter Benutzer aus Keycloak
@@ -182,24 +191,8 @@ uploaded_by_user = keycloak_user.get('preferred_username')
 - Comprehensive Logging aller Upload-Aktivitäten
 
 #### Datei-Integrität durch SHA256-Hash:
-
-Beim Hochladen einer Log-Datei wird ein SHA256-Hashwert des Inhalts berechnet. Dies geschieht direkt beim Schreiben in ein temporäres Verzeichnis:
-
-```python
-hasher = hashlib.sha256()
-for chunk in uploaded_file.chunks():
-    hasher.update(chunk)
-    temp_file.write(chunk)
-file_hash = hasher.hexdigest()
+ Der im log:uploader.py erstellte Hashwert wird verglichen,falls bereits ein identischer hash existiert wird  eine Fehlermeldung ausgegeben
 ```
-
-#### Zweck der Hash-Funktion:
-
-- **Duplikatsvermeidung**: Vor dem Speichern wird geprüft, ob eine Datei mit identischem Inhalt (gleicher Hash) bereits existiert
-- **Streaming-Verarbeitung**: Große Dateien werden chunkweise verarbeitet, um Memory-Overflow zu vermeiden
-- **Integrität**: Der Hash dient als Fingerprint für die Datei-Integrität
-
-```python
 if UploadedLogFile.objects.filter(file_hash=file_hash).exists():
     return Response({"status": "error", "message": "Diese Datei wurde bereits hochgeladen."}, 
                    status=status.HTTP_400_BAD_REQUEST)
