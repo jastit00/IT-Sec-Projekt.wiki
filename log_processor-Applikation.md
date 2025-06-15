@@ -9,8 +9,24 @@ Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahi
 ---
 
 ### Beschreibung
-Die Applikation besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind  `services`,`models.py`,  `serializers.py` und `views`.
+Die Applikation  ist modular aufgebaut und besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind  `services`,`models.py`,  `serializers.py` und `views`.
 
+### Verzeichnisstruktur
+
+
+    models.py – Datenbankmodelle
+
+    serializers.py – Daten für API-Endpunkte
+
+    views.py – REST-Endpunkte (Django REST Framework)
+
+    services/ – Verarbeitungslogik: Upload, Parsing, Hilfsfunktionen
+
+        log_uploader.py
+
+        log_parser.py
+
+        utils.py
 #### `models.py`
 In diesem Skript werden die ORM-Modelle definiert, welche alle relevanten Attribute enthalten, die aus der Logdatei extrahiert werden sollen (z.B. Timestamp, IP-Adresse, Benutzername, etc.). Dies ermöglicht eine strukturierte Speicherung und spätere Analyse der Logdaten.
 
