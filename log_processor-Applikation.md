@@ -541,6 +541,17 @@ class Meta:
 - Gibt alle Felder des Modells User_Login als JSON zurück.
 - Wird z. B. im View processed_logins verwendet.
 
+
+
+Für jeden erkannten Incident-Typ existiert ebensfalls ein eigener Serializer zur strukturierten Ausgabe der jeweiligen Daten:
+
+- `BruteforceIncidentSerializer` für Brute-Force-Angriffe  
+- `DosIncidentSerializer` für DoS-Angriffe  
+- `DDosIncidentSerializer` für DDoS-Angriffe  
+- `ConcurrentLoginIncidentSerializer` für gleichzeitige Logins  
+- `ConfigIncidentSerializer` für verdächtige Konfigurationsänderungen  
+
+Diese Serializer basieren jeweils auf ihren zugehörigen Datenbankmodellen und geben alle Felder (`fields = '__all__'`) aus. Sie ermöglichen eine klare API-Darstellung und erleichtern die Weiterverarbeitung durch Frontend oder andere Systeme.
 Ebenso im `incident_detector.serializers.IncidentDetectorConfigSerializer`, wo durch folgende Voreinstellungen eine automatische Konfiguration erfolgt:
 - `brute_force`: `attempt_threshold=10`, `time_delta=120`, `repeat_threshold=600`
 - `dos`: `packet_threshold=100`, `time_delta=30`, `repeat_threshold=120`
@@ -559,7 +570,6 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
     path('api/', include('log_processor.urls')),
 ]
 ```
@@ -573,21 +583,26 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('logfiles/', views.LogFileUploadView.as_view(), name='upload-log-file'),
-    path('logfiles/processed-logins/', views.processed_logins, name='processed-logins'),
-    path('logfiles/config_changes/', views.processed_config_changes, name='processed-config-changes'),
-    path('logfiles/incidents/', views.processed_incidents, name='processed-incidents'),
-    path('logfiles/unified_event_log/', views.unified_event_log, name='unified_event_log'),
+    path('logfiles/', LogFileUploadView.as_view(), name='upload-log-file'),
+    path('incidents-config/', IncidentConfigAPIView.as_view(), name='incidents-config'),
+    path('logfiles/processed-logins/', processed_logins, name='processed-logins'),
+    path('logfiles/config-changes/', processed_config_changes, name='processed-config-changes'),
+    path('logfiles/unified-event-log/', unified_event_log, name='unified-event-log'),
+    path('logfiles/dos-packets/', dos_packets, name='dos-packets'),
+    path('logfiles/ddos-packets/', ddos_packets, name='ddos-packets'),
 ]
+
 ```
 
-| Endpunkt | Methode | Beschreibung |
-|----------|---------|-------------|
-| `/api/logfiles/` | POST | Hochladen einer Log‑Datei |
-| `/api/logfiles/processed-logins/` | GET | Liste verarbeiteter Login‑Ereignisse |
-| `/api/logfiles/config_changes/` | GET | Liste erkannter Konfigurationsänderungen |
-| `/api/logfiles/incidents/` | GET | Liste identifizierter Sicherheitsvorfälle |
-| `/api/logfiles/unified_event_log/` | GET | Kombinierter Event‑Log (Login, Logout, …) |
+| Endpunkt                                | Methode | Beschreibung                                               |
+|-----------------------------------------|---------|------------------------------------------------------------|
+| `/api/logfiles/`                        | POST    | Hochladen einer Log‑Datei                                 |
+| `/api/incidents-config/`                | POS     | Abrufen der aktuellen Schwellenwerte für Incident Detection |
+| `/api/logfiles/processed-logins/`       | GET     | Liste verarbeiteter Login‑Ereignisse                      |
+| `/api/logfiles/config-changes/`         | GET     | Liste erkannter Konfigurationsänderungen                 |
+| `/api/logfiles/unified-event-log/`      | GET     | Kombinierter Event‑Log (Login, Logout, ...)              |
+| `/api/logfiles/dos-packets/`            | GET     | Übersicht erkannter DoS‑Pakete                           |
+| `/api/logfiles/ddos-packets/`           | GET     | Übersicht erkannter DDoS‑Pakete                          |
 
 ## Performance-Features & Optimierungen
 
