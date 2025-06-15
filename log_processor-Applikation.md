@@ -45,19 +45,86 @@ Um alle arten von Type zu sehen, bitte schauen Sie in der [offizielle Dokumentat
 > [!NOTE]
 > Wenn die Log Dateien neue Informationen oder eine neue Struktur haben, muss in dieses Skript eine Ergänzung bzw. eine Veränderung gemacht werden.
 
+# Log Processing Services
+
+Dieses Verzeichnis `services/` enthält die Kernlogik zur Verarbeitung und Analyse von Logdateien in unserer Applikation. Die Module sind klar in Aufgabenbereiche unterteilt, die zusammen das Einlesen, Parsen und Abspeichern der Logdaten ermöglichen.
+
+## Übersicht der Module
+
+- **`log_parser.py`**  
+  Dieses Modul liest Logdateien zeilenweise ein und filtert relevante Logeinträge.  
+  - Klassifikation der Logeinträge nach Typ (`USER_LOGIN`, `USER_LOGOUT`, `USYS_CONFIG`, `NETFILTER_PKT` etc.)  
+  - Extraktion der wichtigen Felder mittels regulärer Ausdrücke (Regex)  
+  - Vermeidung von Duplikaten durch vorherige Datenbank-Abfrage  
+  - Aggregation von Netzwerkpaketen auf 30-Sekunden-Intervalle  
+  - Speicherung der extrahierten Daten in entsprechenden Datenbankmodellen  
+  - Nutzung von Hilfsfunktionen aus `utils.py` (z. B. IP-Validierung, Protokollnamen)  
+  - Aufruf eines Incident-Detectors zur Erkennung von Sicherheitsvorfällen nach dem Parsen
+
+- **`log_uploader.py`**  
+  Verantwortlich für die Handhabung des Uploads von Logdateien durch Nutzer:  
+  - Temporäres Speichern der hochgeladenen Datei  
+  - Berechnung eines SHA256-Hashes zur Duplikat-Erkennung  
+  - Prüfung, ob eine Datei mit gleichem Hash bereits existiert (verhindert doppelte Verarbeitung)  
+  - Aufruf von `process_log_file()` aus `log_parser.py` zur eigentlichen Logverarbeitung  
+  - Speicherung von Upload-Metadaten und Status (z. B. Anzahl erstellter Einträge, erkannte Incidents) in der Datenbank  
+  - Sicheres Löschen der temporären Datei nach Verarbeitung  
+  - Fehlerbehandlung bei Upload oder Parsing, mit Rückmeldung entsprechender Statuscodes
+
+- **`utils.py`**  
+  Sammlung von Hilfsfunktionen zur Unterstützung der Logverarbeitung:  
+  - `extract_timestamp(line)`: Extrahiert einen Unix-Timestamp aus dem Log und wandelt ihn in ein `timezone-aware` Python `datetime`-Objekt um  
+  - `extract_match(pattern, line, default)`: Führt eine Regex-Suche auf der Logzeile durch und gibt das erste gefundene Match zurück  
+  - `is_valid_ip(ip_address)`: Prüft, ob eine IP-Adresse (IPv4 oder IPv6) gültig ist  
+  - `get_protocol_name(protocol_number)`: Übersetzt Protokollnummern (z. B. "6" → "TCP") in verständliche Namen
+
+---
+
+## Arbeitsweise im Detail
+
+### Upload und Duplikatserkennung
+
+- Während des Uploads wird die Datei chunkweise gelesen, um Speicherverbrauch gering zu halten.  
+- Ein SHA256-Hash der Datei wird berechnet.  
+- Wenn eine Datei mit identischem Hash bereits verarbeitet wurde, wird die Verarbeitung abgebrochen und ein entsprechender Status zurückgegeben, um doppelte Uploads zu verhindern.
+
+### Logdatei-Verarbeitung
+
+- Die Logdatei wird zeilenweise eingelesen und auf verschiedene Log-Typen untersucht.  
+- Für jeden erkannten Logtyp werden die notwendigen Felder extrahiert und geprüft, ob bereits ein identischer Datenbankeintrag existiert.  
+- Nur neue Einträge werden gespeichert, um Duplikate in der Datenbank zu vermeiden.  
+- Netzwerkpakete (`NETFILTER_PKT`) werden zeitlich gerundet und aggregiert, bevor sie gespeichert werden, um eine effizientere Speicherung zu ermöglichen.
+
+### Sicherheitsvorfälle (Incidents)
+
+- Nach dem erfolgreichen Parsen ruft `process_log_file()` den Incident-Detector auf (`detect_incidents()`), der anhand der gespeicherten Daten Sicherheitsvorfälle erkennt.  
+- Die Anzahl der neu erkannten Incidents wird zurückgegeben und im Upload-Datensatz gespeichert.
+
+---
+
+## Fehlerbehandlung
+
+- Ungültige oder fehlerhafte Zeilen in der Logdatei werden übersprungen, damit der Gesamtprozess nicht abbricht.  
+- Fehler beim Dateiupload oder in der Verarbeitung werden abgefangen und führen zu einem Fehlerstatus, der dem Nutzer mitgeteilt wird.  
+- Temporäre Dateien werden stets am Ende der Verarbeitung sicher gelöscht, auch bei Fehlern.
+
+---
+
+## Beispielablauf
+
+1. Ein Nutzer lädt eine Logdatei hoch (`log_uploader.handle_uploaded_log_file()`).  
+2. Die Datei wird temporär gespeichert, und ein SHA256-Hash wird berechnet.  
+3. Der Hash wird gegen bereits verarbeitete Dateien geprüft, um Duplikate zu vermeiden.  
+4. Die Datei wird zeilenweise von `log_parser.process_log_file()` eingelesen und ausgewertet.  
+5. Die extrahierten Daten werden in der Datenbank abgelegt, nur neue Einträge werden hinzugefügt.  
+6. Netzwerkpakete werden aggregiert und ebenfalls gespeichert.  
+7. Ein Incident-Detector wird ausgeführt, der Sicherheitsvorfälle ermittelt.  
+8. Die temporäre Datei wird gelöscht.  
+9. Eine Zusammenfassung (Status, Anzahl der Einträge, erkannte Incidents) wird zurückgegeben.
+
+---
 
 
-#### `services.py`
-
-Dieses Skript enthält die zentrale Logik der Applikation. Es liest die Logdatei zeilenweise ein und filtert die relevanten Informationen.
-
-Die Funktionen in services.py lassen sich in zwei Gruppen unterteilen: I/O und Log-Stripping.
-
-Der I/O-Bereich umfasst das Öffnen der Logdatei, das Iterieren über jede Zeile sowie das Einfügen neuer Einträge in die Datenbank – allerdings nur, wenn ein entsprechender Eintrag noch nicht existiert.
-Im log stripping Teil wird der Log Eintrag klassifiziert und danach die Informationen daraus extrahiert.
-
-> [!NOTE]
-Die Extraktion der Informationen erfolgt mittels regulärer Ausdrücke (Regex). Sie basiert auf bestimmten Mustern im Logeintrag. Falls sich das Format oder die Struktur der Logeinträge ändert, müssen die entsprechenden Regex-Ausdrücke angepasst werden.
 
 #### `views.py`
 
