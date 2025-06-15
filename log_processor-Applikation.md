@@ -662,11 +662,3 @@ logger.exception("Error while processing log file.")
 - Automatische Bereinigung alter temporärer Dateien
 
 
-
-
-#### Risiken
-
-1)Da das Verfahren zur Verarbeitung iterativ und nicht parallelisiert ist, kann die Applikation bei großen Log-Dateien sehr CPU-intensiv werden.
-
-2)Ein Angreifer könnte durch wiederholtes Hochladen großer Dateien die Serverressourcen (CPU, Diskspace) auslasten.
-→ Empfehlung: Upload-Größe begrenzen und Dateityp validieren.
