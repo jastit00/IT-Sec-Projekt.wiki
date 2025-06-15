@@ -541,6 +541,13 @@ class Meta:
 - Gibt alle Felder des Modells User_Login als JSON zurück.
 - Wird z. B. im View processed_logins verwendet.
 
+Ebenso im `incident_detector.serializers.IncidentDetectorConfigSerializer`, wo durch folgende Voreinstellungen eine automatische Konfiguration erfolgt:
+- `brute_force`: `attempt_threshold=10`, `time_delta=120`, `repeat_threshold=600`
+- `dos`: `packet_threshold=100`, `time_delta=30`, `repeat_threshold=120`
+- `ddos`: `packet_threshold=30`, `time_delta=30`, `repeat_threshold=60`, `min_sources=2`
+
+Die automatische Konfiguration durch sinnvolle Default-Werte verbessert die Benutzerfreundlichkeit und reduziert den Aufwand für manuelle Einstellungen. Ebenso im incident_detector, wo der IncidentDetectorConfigSerializer für jeden Angriffstyp (Brute-Force, DoS, DDoS) bereits Voreinstellungen mitliefert.
+
 ## `urls.py` – Routing
 
 ### Projekt-URLs (`backend/urls.py`)
