@@ -21,8 +21,8 @@ The image shows the ORM entity-relationship (ER) model of the incident_detector 
 Represents a user login event.
 Fields:
 
-    'timestamp (DateTimeField)' – Timestamp of the login
-    'username (CharField)' – Username
+    timestamp (DateTimeField) – Timestamp of the login
+    username (CharField) – Username
     src_ip_address (GenericIPAddressField) – Source IP address
     terminal (CharField) – Terminal/session
     result (CharField) – Result (e.g. success, failure)
@@ -30,7 +30,8 @@ Fields:
     severity (CharField) – Severity level
 
 Example log line:
-`tmü`
+
+`type=USER_LOGIN msg=audit(1743072594.508:45): pid=5148 uid=0 auid=4294967295 ses=4294967295 msg='op=user-login acct="admin" exe="web" hostname=? addr=192.168.0.42 terminal=cda8 res=success'UID="root" AUID="unset"`
 
 ### `UserLogout`
 
