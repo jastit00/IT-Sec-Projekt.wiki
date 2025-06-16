@@ -19,6 +19,7 @@ The image shows the ORM entity-relationship (ER) model of the incident_detector 
 ### `UserLogin`
 
 Represents a user login event.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp of the login
