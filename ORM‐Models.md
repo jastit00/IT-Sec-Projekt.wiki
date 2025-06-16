@@ -1,4 +1,248 @@
-TODO
+Database ORM-Models
+
+This article provides an overview of the database models used in the log_processor and incident_detector Django apps.
+It describes the structure of each model, its fields, and its purpose within the system.
+The models represent both raw log data (e.g. logins, network packets) and detected security incidents (e.g. DoS, bruteforce).
+The relationships between models (e.g. linking logs to incidents) are also documented.
+
+The following sections list all models and their attributes in detail.
+UserLogin
+
+Represents a user login event. Fields:
+
+    timestamp (DateTimeField) – Timestamp of the login
+
+    username (CharField) – Username
+
+    src_ip_address (GenericIPAddressField) – Source IP address
+
+    terminal (CharField) – Terminal/session
+
+    result (CharField) – Result (e.g. success, failure)
+
+    event_type (CharField) – Type of event
+
+    severity (CharField) – Severity level
+
+UserLogout
+
+Represents a user logout event. Fields:
+
+    timestamp (DateTimeField) – Timestamp of the logout
+
+    username (CharField) – Username
+
+    terminal (CharField) – Terminal/session
+
+    result (CharField) – Result
+
+    event_type (CharField) – Type of event
+
+    severity (CharField) – Severity level
+
+UsysConfig
+
+Represents a system configuration change. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    table (CharField) – Table affected
+
+    action (CharField) – Action type (insert, update, delete)
+
+    key (CharField) – Key affected
+
+    value (TextField) – New value
+
+    condition (CharField) – Condition applied
+
+    terminal (CharField) – Terminal/session
+
+    result (CharField) – Result
+
+    event_type (CharField) – Type of event
+
+    severity (CharField) – Severity level
+
+UploadedLogFile
+
+Represents a log file upload. Fields:
+
+    filename (CharField) – Filename
+
+    file_hash (CharField) – Unique file hash
+
+    source (CharField) – Source identifier
+
+    uploaded_by (CharField) – Uploader
+
+    uploaded_at (DateTimeField) – Upload timestamp
+
+    status (CharField) – Status
+
+    entries_created (IntegerField) – Number of log entries created
+
+    incidents_created_total (IntegerField) – Total incidents created
+
+    incident_counts (JSONField) – Counts of incidents by type
+
+NetfilterPackets
+
+Represents logged network packets. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    src_ip_address (GenericIPAddressField) – Source IP
+
+    dst_ip_address (GenericIPAddressField) – Destination IP
+
+    protocol (CharField) – Protocol (e.g. TCP, UDP)
+
+    event_type (CharField) – Event type
+
+    count (IntegerField) – Number of packets
+
+    severity (CharField) – Severity level
+
+DetectionConfig
+
+Represents detection rules or configurations. Fields:
+
+    key (CharField) – Configuration key
+
+    data (JSONField) – Configuration data
+
+    updated_at (DateTimeField) – Last update timestamp
+
+DosIncident
+
+Represents a detected DoS incident. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    timeDelta (CharField) – Duration/delta
+
+    src_ip_address (GenericIPAddressField) – Source IP
+
+    dst_ip_address (GenericIPAddressField) – Destination IP
+
+    event_type (CharField) – Event type
+
+    severity (CharField) – Severity level
+
+    incident_type (CharField) – Incident type
+
+    packets (IntegerField) – Number of packets
+
+    protocol (CharField) – Protocol used
+
+    reason (TextField) – Reason description
+
+DDosIncident
+
+Represents a detected DDoS incident. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    timeDelta (CharField) – Duration/delta
+
+    dst_ip_address (GenericIPAddressField) – Target IP
+
+    event_type (CharField) – Event type
+
+    severity (CharField) – Severity level
+
+    incident_type (CharField) – Incident type
+
+    packets (IntegerField) – Number of packets
+
+    protocol (CharField) – Protocol used
+
+    reason (TextField) – Reason description
+
+    sources (TextField) – Sources involved
+
+ConcurrentLoginIncident
+
+Represents detected concurrent logins for the same user. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    src_ip_address (GenericIPAddressField) – Source IP
+
+    username (CharField) – Username
+
+    reason (TextField) – Reason
+
+    event_type (CharField) – Event type
+
+    severity (CharField) – Severity level
+
+    incident_type (CharField) – Incident type
+
+ConfigIncident
+
+Represents suspicious config change activity. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    src_ip_address (GenericIPAddressField) – Source IP
+
+    username (CharField) – Username
+
+    reason (TextField) – Reason
+
+    event_type (CharField) – Event type
+
+    severity (CharField) – Severity level
+
+    incident_type (CharField) – Incident type
+
+BruteforceIncident
+
+Represents a detected bruteforce attack. Fields:
+
+    timestamp (DateTimeField) – Timestamp
+
+    timeDelta (CharField) – Duration
+
+    src_ip_address (GenericIPAddressField) – Source IP
+
+    username (CharField) – Username
+
+    reason (TextField) – Reason
+
+    attempts (IntegerField) – Number of attempts
+
+    successful (IntegerField) – Successful attempts
+
+    event_type (CharField) – Event type
+
+    severity (CharField) – Severity level
+
+    incident_type (CharField) – Incident type
+
+RelatedLog
+
+Links incidents to specific log records. Fields:
+
+    dos_incident (ForeignKey) – Related DoS incident
+
+    ddos_incident (ForeignKey) – Related DDoS incident
+
+    bruteforce_incident (ForeignKey) – Related bruteforce incident
+
+    concurrent_login_incident (ForeignKey) – Related concurrent login incident
+
+    config_incident (ForeignKey) – Related config change incident
+
+    user_login (ForeignKey) – Related login
+
+    user_logout (ForeignKey) – Related logout
+
+    usys_config (ForeignKey) – Related config change
+
+    netfilter_packet (ForeignKey) – Related network packet
 
 
 
