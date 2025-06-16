@@ -22,18 +22,15 @@ Represents a user login event.
 Fields:
 
     timestamp (DateTimeField) – Timestamp of the login
-
     username (CharField) – Username
-
     src_ip_address (GenericIPAddressField) – Source IP address
-
     terminal (CharField) – Terminal/session
-
     result (CharField) – Result (e.g. success, failure)
-
     event_type (CharField) – Type of event
-
     severity (CharField) – Severity level
+
+Example log line:
+`tmü`
 
 ### `UserLogout`
 
