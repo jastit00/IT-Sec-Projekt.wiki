@@ -123,140 +123,99 @@ Fields:
 
 ## Incident Detector Models
 
-### `DosIncident`
+## `DosIncident`
 
 Represents a detected DoS incident.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp
-
     timeDelta (CharField) – Duration/delta
-
     src_ip_address (GenericIPAddressField) – Source IP
-
     dst_ip_address (GenericIPAddressField) – Destination IP
-
     event_type (CharField) – Event type
-
     severity (CharField) – Severity level
-
     incident_type (CharField) – Incident type
-
     packets (IntegerField) – Number of packets
-
     protocol (CharField) – Protocol used
-
     reason (TextField) – Reason description
 
-### `DDosIncident`
+## `DDosIncident`
 
 Represents a detected DDoS incident.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp
-
     timeDelta (CharField) – Duration/delta
-
     dst_ip_address (GenericIPAddressField) – Target IP
-
     event_type (CharField) – Event type
-
     severity (CharField) – Severity level
-
     incident_type (CharField) – Incident type
-
     packets (IntegerField) – Number of packets
-
     protocol (CharField) – Protocol used
-
     reason (TextField) – Reason description
-
     sources (TextField) – Sources involved
 
-### `ConcurrentLoginIncident`
+## `ConcurrentLoginIncident`
 
 Represents detected concurrent logins for the same user.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp
-
     src_ip_address (GenericIPAddressField) – Source IP
-
     username (CharField) – Username
-
     reason (TextField) – Reason
-
     event_type (CharField) – Event type
-
     severity (CharField) – Severity level
-
     incident_type (CharField) – Incident type
 
-### `ConfigIncident`
+## `ConfigIncident`
 
 Represents suspicious configuration change activity.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp
-
     src_ip_address (GenericIPAddressField) – Source IP
-
     username (CharField) – Username
-
     reason (TextField) – Reason
-
     event_type (CharField) – Event type
-
     severity (CharField) – Severity level
-
     incident_type (CharField) – Incident type
 
-### `BruteforceIncident`
+## `BruteforceIncident`
 
 Represents a detected bruteforce attack.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp
-
     timeDelta (CharField) – Duration
-
     src_ip_address (GenericIPAddressField) – Source IP
-
     username (CharField) – Username
-
     reason (TextField) – Reason
-
     attempts (IntegerField) – Number of attempts
-
     successful (IntegerField) – Successful attempts
-
     event_type (CharField) – Event type
-
     severity (CharField) – Severity level
-
     incident_type (CharField) – Incident type
 
-### `RelatedLog`
+## `RelatedLog`
 
 Links incidents to specific log records.
+
 Fields:
 
     dos_incident (ForeignKey) – Related DoS incident
-
     ddos_incident (ForeignKey) – Related DDoS incident
-
     bruteforce_incident (ForeignKey) – Related bruteforce incident
-
     concurrent_login_incident (ForeignKey) – Related concurrent login incident
-
     config_incident (ForeignKey) – Related config change incident
-
     user_login (ForeignKey) – Related login
-
     user_logout (ForeignKey) – Related logout
-
     usys_config (ForeignKey) – Related config change
-
     netfilter_packet (ForeignKey) – Related network packet
 
 
