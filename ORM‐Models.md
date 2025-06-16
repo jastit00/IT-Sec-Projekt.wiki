@@ -37,19 +37,21 @@ Example log line:
 ### `UserLogout`
 
 Represents a user logout event.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp of the logout
-
     username (CharField) – Username
-
     terminal (CharField) – Terminal/session
-
     result (CharField) – Result
-
     event_type (CharField) – Type of event
-
     severity (CharField) – Severity level
+
+Example log lines:
+
+`type=USER_LOGOUT msg=audit(1743072873.900:25): pid=5148 uid=0 auid=4294967295 ses=4294967295 msg='op=user-logout acct="admin" exe="web" hostname=? addr=? terminal=cda8 res=success'UID="root" AUID="unset"`
+
+`type=USER_END msg=audit(1743466282.880:11): pid=2575 uid=0 auid=4294967295 ses=4294967295 msg='op=user-session-timeout acct="admin" exe="web" hostname=? addr=? terminal=1a91 res=success'UID="root" AUID="unset"`
 
 ### `UsysConfig`
 
