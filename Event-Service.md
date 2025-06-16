@@ -1,22 +1,25 @@
-# Home
+# Modul: Event Service
+Author:
+Marcel Nicklaß
 
-## Systemübersicht
+## System Overview
 
-Der Event Service verwaltet Sicherheitsereignisse und bietet folgende Hauptfunktionen:
+The Event Service manages security events and provides the following core features:
 
-- Kategorisierung nach Schweregrad (Critical, Warning, Normal) mit näheren Beschreibungen
-- Filterung und Suche in Event-Daten
-- Sortierung nach verschiedenen Kriterien
-- IP-Adress-Extraktion und -Darstellung
+- Categorization by severity (Critical, Warning, Normal) with detailed descriptions
+- Filtering and searching through event data
+- Sorting by various criteria
+- IP address extraction and display
 
 ---
 
 # Architecture
 
-## System-Architektur
+## System Architecture
 
-### Überblick
-Der Service folgt einer modernen Frontend-Backend-Architektur:
+### Overview
+
+The service follows a modern frontend-backend architecture:
 
 ```
 ┌─────────────────┐    HTTP/REST    ┌─────────────────┐
@@ -37,7 +40,7 @@ Der Service folgt einer modernen Frontend-Backend-Architektur:
 └─────────────────┘
 ```
 
-### Technologie-Stack
+### Technology Stack
 
 **Frontend:**
 - Angular & Angular Material Design
@@ -50,16 +53,15 @@ Der Service folgt einer modernen Frontend-Backend-Architektur:
 - PostgreSQL
 - RESTful API Design
 
-**Kommunikation:**
+**Communication:**
 - HTTP/REST API
-- JSON Datenformat
+- JSON data format
 
 ---
 
-## Event-Service
+## Event Service
 
-
-### Klassenbeschreibung
+### Class Description
 
 ```typescript
 @Injectable({
@@ -75,16 +77,16 @@ export class EventService {
 }
 ```
 
-### Hauptverantwortlichkeiten
+### Main Responsibilities
 
-#### 1. Datenmanagement
-- **Laden von Events**: `loadEventsFromBackend()`
-- **Caching**: In-Memory-Speicherung der Events
-- **State Management**: Loading-States und Error-Handling
+#### 1. Data Management
+- **Loading Events:** `loadEventsFromBackend()`
+- **Caching:** In-memory event storage
+- **State Management:** Handling loading states and errors
 
-#### 2. Datenverarbeitung
+#### 2. Data Processing
 
-**Event-Mapping:**
+**Event Mapping:**
 ```typescript
 private mapBackendEventsToSecurityEvents(backendEvents: Events[]): SecurityEvent[] {
   return backendEvents.map(backendEvent => ({
@@ -98,12 +100,11 @@ private mapBackendEventsToSecurityEvents(backendEvents: Events[]): SecurityEvent
 }
 ```
 
-**IP-Extraktion:**
+**IP Extraction:**
 ```typescript
 private extractIPs(event: Events): string[] {
   const ips: string[] = [];
   
-  // Verschiedene IP-Quellen sammeln
   if (event.source_ips && Array.isArray(event.source_ips)) {
     event.source_ips.forEach(ip => {
       if (ip && typeof ip === 'string' && ip.trim() !== '') {
@@ -112,14 +113,11 @@ private extractIPs(event: Events): string[] {
     });
   }
   
-  // Weitere IP-Felder prüfen...
   return ips;
 }
 ```
 
-#### 3. Beschreibungsgenerierung
-
-Das System generiert automatisch aussagekräftige Beschreibungen basierend auf dem Event-Typ:
+#### 3. Description Generation
 
 ```typescript
 private generateDescription(event: Events): string {
@@ -138,39 +136,40 @@ private generateDescription(event: Events): string {
       if (event.result) loginInfo.push(`Status: ${event.result}`);
       return loginInfo.join(' | ');
       
-    // Weitere Event-Typen...
+    // More event types...
   }
 }
 ```
 
-### Öffentliche API
+### Public API
 
-#### Hauptmethoden
+#### Main Methods
 
-**`getAllEvents(): SecurityEvent[]`**
-- Gibt alle geladenen Events zurück
-- Verwendung für All-Events-Komponente
+**`getAllEvents(): SecurityEvent[]`**  
+- Returns all loaded events  
+- Used in the All Events component
 
-**`getCriticalEvents(): SecurityEvent[]`**
-- Filtert nur kritische Events
-- Verwendung für Critical-Events-Komponente
+**`getCriticalEvents(): SecurityEvent[]`**  
+- Filters only critical events  
+- Used in the Critical Events component
 
-**`refreshEvents(): Observable<SecurityEvent[]>`**
-- Lädt Events neu vom Backend
-- Wird bei Chart-Updates ausgelöst
+**`refreshEvents(): Observable<SecurityEvent[]>`**  
+- Reloads events from the backend  
+- Triggered by chart updates
 
 ---
 
-# Frontend-Components
+# Frontend Components
 
 ## All Events Component
 
-### Übersicht
-Die All Events Komponente zeigt eine vollständige Liste aller Sicherheitsereignisse mit erweiterten Filter- und Suchfunktionen.
+### Overview
 
-### Hauptfunktionen
+Displays a full list of all security events with advanced filtering and search features.
 
-#### 1. Suchfunktion
+### Core Features
+
+#### 1. Search Function
 ```typescript
 private matchesSearchTerm(event: SecurityEvent): boolean {
   if (!this._searchTerm.trim()) return true;
@@ -184,7 +183,7 @@ private matchesSearchTerm(event: SecurityEvent): boolean {
 }
 ```
 
-#### 2. Erweiterte Filterung
+#### 2. Advanced Filtering
 ```html
 <mat-form-field appearance="outline" class="sort-field">
   <mat-label>Sort by</mat-label>
@@ -199,18 +198,16 @@ private matchesSearchTerm(event: SecurityEvent): boolean {
 </mat-form-field>
 ```
 
-#### 3. Sortierung
+#### 3. Sorting
 ```typescript
 sortEvents() {
   this.filteredEvents.sort((a, b) => {
     let comparison = 0;
     
-    // Primäre Sortierung nach Datum
     const dateA = new Date(a.date);
     const dateB = new Date(b.date);
     comparison = dateA.getTime() - dateB.getTime();
     
-    // Sekundäre Sortierung nach Event-Typ
     if (comparison === 0) {
       comparison = a.event.toLowerCase().localeCompare(b.event.toLowerCase());
     }
@@ -222,12 +219,13 @@ sortEvents() {
 
 ## Critical Events Component
 
-### Übersicht
-Die Critical Events Komponente fokussiert sich ausschließlich auf kritische Sicherheitsereignisse.
+### Overview
 
-### Spezialisierung
+Focuses exclusively on critical security events.
 
-#### 1. Kritische Events Filter
+### Specialization
+
+#### 1. Critical Events Filter
 ```typescript
 constructor(private eventService: EventService) {
   this.events = this.eventService.getCriticalEvents();
@@ -235,7 +233,7 @@ constructor(private eventService: EventService) {
 }
 ```
 
-#### 2. Vereinfachte Sortierung
+#### 2. Simplified Sorting
 ```typescript
 sortEvents() {
   const criticalEvents = this.eventService.getCriticalEvents();
@@ -248,10 +246,8 @@ sortEvents() {
     );
   }
   
-  // Spezielle Sortierung für kritische Events
   if (this.sortDirection && this.filteredEvents.length > 0) {
     this.filteredEvents.sort((a, b) => {
-      // Priorität: Datum → Event-Typ → Beschreibung
       let comparison = new Date(a.date).getTime() - new Date(b.date).getTime();
       if (comparison === 0) {
         comparison = a.event.toLowerCase().localeCompare(b.event.toLowerCase());
@@ -264,11 +260,12 @@ sortEvents() {
   }
 }
 ```
+
 ---
 
-# API-Integration
+# API Integration
 
-## HTTP-Client-Konfiguration
+## HTTP Client Configuration
 
 ### Base URL Setup
 ```typescript
@@ -281,7 +278,7 @@ export class EventService {
 }
 ```
 
-### Request-Response-Zyklus
+### Request-Response Cycle
 
 #### 1. Request
 ```typescript
@@ -302,10 +299,8 @@ loadEventsFromBackend(): Observable<SecurityEvent[]> {
 private handleError = (error: any): Observable<SecurityEvent[]> => {
   console.error('API Error:', error);
   
-  // Fallback-Daten oder leeres Array
   this.events = [];
   
-  // Benutzerfreundliche Fehlermeldung
   if (error.status === 404) {
     console.warn('Event endpoint not found');
   } else if (error.status === 500) {
@@ -316,9 +311,9 @@ private handleError = (error: any): Observable<SecurityEvent[]> => {
 };
 ```
 
-### Datenmodell-Mapping
+### Data Model Mapping
 
-#### Backend-Modell (Events)
+#### Backend Model (Events)
 ```typescript
 interface Events {
   id?: number;
@@ -337,7 +332,7 @@ interface Events {
 }
 ```
 
-#### Frontend-Modell (SecurityEvent)
+#### Frontend Model (SecurityEvent)
 ```typescript
 export interface SecurityEvent {
   id: number;
@@ -349,11 +344,10 @@ export interface SecurityEvent {
 }
 ```
 
-### Automatische Updates
+### Auto Updates
 
 ```typescript
 constructor() {
-  // Subscription für Chart-Updates
   this.updateSubscription = this.updateService.updateChart$.subscribe(() => {
     this.refreshEvents().subscribe();
   });
@@ -368,11 +362,11 @@ refreshEvents(): Observable<SecurityEvent[]> {
 
 # Security
 
-## Sicherheitsmaßnahmen
+## Security Measures
 
-### Input-Validierung
+### Input Validation
 
-#### 1. Zeichen-Filterung
+#### 1. Character Filtering
 ```typescript
 export class AllEventsComponent {
   private readonly FORBIDDEN_CHARS = /[<>"';[\]{}()\\\/]/g;
@@ -383,7 +377,7 @@ export class AllEventsComponent {
 }
 ```
 
-#### 2. Keyboard-Event-Filtering
+#### 2. Keyboard Event Filtering
 ```typescript
 onKeyPress(event: KeyboardEvent) {
   const forbiddenChars = '<>"\;[]{}()/';
@@ -394,9 +388,9 @@ onKeyPress(event: KeyboardEvent) {
 }
 ```
 
-#### 3. Template-Sicherheit
+#### 3. Template Security
 ```html
-<!-- Automatisches Escaping durch Angular -->
+<!-- Angular auto-escapes input -->
 <input matInput 
        [(ngModel)]="searchTerm"
        (keypress)="onKeyPress($event)"
@@ -405,23 +399,22 @@ onKeyPress(event: KeyboardEvent) {
        spellcheck="false">
 ```
 
-### XSS-Schutz
+### XSS Protection
 
-#### 1. Template-Escaping
-Angular escapt automatisch alle Template-Interpolationen:
+#### 1. Template Escaping
 ```html
-<!-- Sicher - automatisches Escaping -->
+<!-- Safe - Angular auto escapes interpolated content -->
 <td>{{ event.description }}</td>
 <td>{{ event.event }}</td>
 ```
 
-#### 2. Sanitization
+#### 2. Input Sanitization
 ```typescript
-// Input-Sanitization bei User-Eingaben
+// Sanitization on user input
 private sanitizeInput(input: string): string {
   return input
     .replace(this.FORBIDDEN_CHARS, '')
     .trim()
-    .substring(0, 100); // Längen-Begrenzung
+    .substring(0, 100); // Limit length
 }
 ```
