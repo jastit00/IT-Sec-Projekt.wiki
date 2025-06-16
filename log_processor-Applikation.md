@@ -139,12 +139,12 @@ file_hash = hasher.hexdigest()
 8. The temporary file is deleted.  
 9. A summary (status, number of entries, detected incidents) is returned.
 
----
 
 
 UML workflow overview:
 ![umlLogprocessor](https://github.com/user-attachments/assets/2d73bc78-6fc7-45e0-afc1-710852671da2)
 
+---
 
 ## `views.py` / `views/` – API Endpoint Management
 
