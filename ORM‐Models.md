@@ -21,8 +21,8 @@ The image shows the ORM entity-relationship (ER) model of the incident_detector 
 Represents a user login event.
 Fields:
 
-    timestamp (DateTimeField) – Timestamp of the login
-    username (CharField) – Username
+    'timestamp (DateTimeField)' – Timestamp of the login
+    'username (CharField)' – Username
     src_ip_address (GenericIPAddressField) – Source IP address
     terminal (CharField) – Terminal/session
     result (CharField) – Result (e.g. success, failure)
