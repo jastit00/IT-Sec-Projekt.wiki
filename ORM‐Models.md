@@ -10,7 +10,7 @@ The models are implemented using Django’s ORM.
 They define database tables for storing log events, configuration changes, network packets, and detected security incidents.
 Relationships between models (e.g. linking logs to incidents) are managed via foreign keys.
 
-The image shows the ORM entity-relationship (ER) model of the incident_detector models and log_processor models, without internal Django tables.
+The image shows the ORM entity-relationship (ER) model of the incident_detector and log_processor models, without internal Django tables. Note: the diagram is slightly outdated and does not include the DetectionConfig table.
 <img width="1027" alt="ER_25 05" src="https://github.com/user-attachments/assets/f811b1b9-eb88-4e4f-92b7-b83ebdb1fd81" />
 
 ## Log Processor Models
