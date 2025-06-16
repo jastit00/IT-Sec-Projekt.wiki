@@ -1,8 +1,10 @@
 # `incident_detector`
 
+Author: Victoria López Hernández
+
 <p>
-    <img src="https://github.com/user-attachments/assets/c3cb52b1-3329-4030-a0ef-7a89a250123f" width=600 height=390 >
-    <img src="https://github.com/user-attachments/assets/356adc80-e9db-4fa5-9d47-12eba6a3773a" width=600 height=390 >
+    <img src="https://github.com/user-attachments/assets/c3cb52b1-3329-4030-a0ef-7a89a250123f" width=550 height=300>
+    <img src="https://github.com/user-attachments/assets/356adc80-e9db-4fa5-9d47-12eba6a3773a" width=550 >
 </p>
 
 The application `incident_detector` detects potential attacks based on the database entries from the logs.
