@@ -53,83 +53,73 @@ Example log lines:
 
 `type=USER_END msg=audit(1743466282.880:11): pid=2575 uid=0 auid=4294967295 ses=4294967295 msg='op=user-session-timeout acct="admin" exe="web" hostname=? addr=? terminal=1a91 res=success'UID="root" AUID="unset"`
 
-### `UsysConfig`
+## `UsysConfig`
 
 Represents a user system configuration change.
+
 Fields:
 
     timestamp (DateTimeField) – Timestamp
-
     table (CharField) – Table affected
-
     action (CharField) – Action type (insert, update, delete)
-
     key (CharField) – Key affected
-
     value (TextField) – New value
-
     condition (CharField) – Condition applied
-
     terminal (CharField) – Terminal/session
-
     result (CharField) – Result
-
     event_type (CharField) – Type of event
-
     severity (CharField) – Severity level
 
-### `UploadedLogFile`
+Example log line:
+
+`type=USYS_CONFIG msg=audit(1725545178.468:27): pid=5179 uid=0 auid=4294967295 ses=4294967295 msg='table="config" action="update" key="password_policy" value="" condition="" exe="/usr/sbin/systemd" hostname=? addr=? terminal=admin res=failed'UID="root" AUID="unset"`
+
+
+## `NetfilterPackets`
+
+Represents logged network packets.
+
+Fields:
+
+    timestamp (DateTimeField) – Timestamp
+    src_ip_address (GenericIPAddressField) – Source IP
+    dst_ip_address (GenericIPAddressField) – Destination IP
+    protocol (CharField) – Protocol (e.g. TCP, UDP)
+    event_type (CharField) – Event type
+    count (IntegerField) – Number of packets
+    severity (CharField) – Severity level
+
+Example Log Line:
+
+`type=NETFILTER_PKT msg=audit(1747246515.310:49431): mark=0x0 saddr=172.16.0.2 daddr=192.168.0.88 proto=6`
+
+## `UploadedLogFile`
 
 Represents a log file upload.
+
 Fields:
 
     filename (CharField) – Filename
-
     file_hash (CharField) – Unique file hash
-
     source (CharField) – Source identifier
-
     uploaded_by (CharField) – Uploader
-
     uploaded_at (DateTimeField) – Upload timestamp
-
     status (CharField) – Status
-
     entries_created (IntegerField) – Number of log entries created
-
     incidents_created_total (IntegerField) – Total incidents created
-
     incident_counts (JSONField) – Counts of incidents by type
 
-### `NetfilterPackets`
 
-Represents logged network packets.
-Fields:
-
-    timestamp (DateTimeField) – Timestamp
-
-    src_ip_address (GenericIPAddressField) – Source IP
-
-    dst_ip_address (GenericIPAddressField) – Destination IP
-
-    protocol (CharField) – Protocol (e.g. TCP, UDP)
-
-    event_type (CharField) – Event type
-
-    count (IntegerField) – Number of packets
-
-    severity (CharField) – Severity level
-
-### `DetectionConfig`
+## `DetectionConfig`
 
 Represents detection rules or configurations.
+
 Fields:
 
     key (CharField) – Configuration key
-
     data (JSONField) – Configuration data
-
     updated_at (DateTimeField) – Last update timestamp
+
 
 ## Incident Detector Models
 
