@@ -1,17 +1,17 @@
 ## `log_processor`
 
-Autor: Yunis G
+Author: Yunis G
 
-### Einführung
+### Introduction
 
-Dies ist eine Applikation, die Log-Dateien einliest, verarbeitet und die extrahierten Informationen in eine Datenbank schreibt.
+This is an application that reads log files, processes them, and writes the extracted information to a database.
 
 ---
 
-### Beschreibung
-Die Applikation  ist modular aufgebaut und besteht aus Python Skripten. Die Skripte die für die Verarbeitung der Log-Dateien wichtig sind, sind  `services`,`models.py`,  `serializers.py` und `views`.
+### Description
+The application has a modular structure and consists of Python scripts. The scripts that are important for processing log files are `services`, `models.py`, `serializers.py` and `views`.
 
-### Verzeichnisstruktur
+### Directory Structure
 - backend/
   - log_processor/
     - models.py
@@ -32,40 +32,40 @@ Die Applikation  ist modular aufgebaut und besteht aus Python Skripten. Die Skri
       - validation.py
       
 #### `models.py`
-In diesem Skript werden die ORM-Modelle definiert, welche alle relevanten Attribute enthalten, die aus der Logdatei extrahiert werden sollen (z.B. Timestamp, IP-Adresse, Benutzername, etc.). Dies ermöglicht eine strukturierte Speicherung und spätere Analyse der Logdaten.
+This script defines the ORM models, which contain all relevant attributes to be extracted from the log file (e.g. timestamp, IP address, username, etc.). This enables structured storage and later analysis of the log data.
 
-Das Skript besteht aus zwei Teilen: Definition einer Klasse mit den relevanten Attributen und danach eine Funktion zum Instanziieren dieser Klasse.
+The script consists of two parts: definition of a class with the relevant attributes and then a function to instantiate this class.
 
-Die Definition der Attribute folgt folgendes Struktur:
-```<Name des Attributs> = models.<Typs des Attributs>()```
-, wo `models` aus der Bibliotek django.db kommt.
-Um alle arten von Type zu sehen, bitte schauen Sie in der [offizielle Dokumentation](https://docs.djangoproject.com/en/5.2/topics/db/models/).
+The definition of the attributes follows this structure:
+```<Attribute name> = models.<Attribute type>()```
+, where `models` comes from the django.db library.
+To see all types, please check the [official documentation](https://docs.djangoproject.com/en/5.2/topics/db/models/).
 
 
 > [!NOTE]
-> Wenn die Log Dateien neue Informationen oder eine neue Struktur haben, muss in dieses Skript eine Ergänzung bzw. eine Veränderung gemacht werden.
+> If the log files have new information or a new structure, this script must be supplemented or changed.
 
 # Log Processing Services
 
-Dieses Verzeichnis `services/` enthält die Kernlogik zur Verarbeitung und Analyse von Logdateien in unserer Applikation. Die Module sind klar in Aufgabenbereiche unterteilt, die zusammen das Einlesen, Parsen und Abspeichern der Logdaten ermöglichen.
+This `services/` directory contains the core logic for processing and analyzing log files in our application. The modules are clearly divided into task areas that together enable reading, parsing and storing log data.
 
-## Übersicht der Module
+## Module Overview
 
 - **`log_parser.py`**  
-  Dieses Modul liest Logdateien zeilenweise ein und filtert relevante Logeinträge.  
-  - Klassifikation der Logeinträge nach Typ (`USER_LOGIN`, `USER_LOGOUT`, `USYS_CONFIG`, `NETFILTER_PKT` etc.)  
-  - Extraktion der wichtigen Felder mittels regulärer Ausdrücke (Regex)  
-  - Vermeidung von Duplikaten durch vorherige Datenbank-Abfrage  
-  - Aggregation von Netzwerkpaketen auf 30-Sekunden-Intervalle  
-  - Speicherung der extrahierten Daten in entsprechenden Datenbankmodellen  
-  - Nutzung von Hilfsfunktionen aus `utils.py` (z. B. IP-Validierung, Protokollnamen)  
-  - Aufruf eines Incident-Detectors zur Erkennung von Sicherheitsvorfällen nach dem Parsen
+  This module reads log files line by line and filters relevant log entries.  
+  - Classification of log entries by type (`USER_LOGIN`, `USER_LOGOUT`, `USYS_CONFIG`, `NETFILTER_PKT` etc.)  
+  - Extraction of important fields using regular expressions (Regex)  
+  - Avoidance of duplicates through previous database query  
+  - Aggregation of network packets at 30-second intervals  
+  - Storage of extracted data in corresponding database models  
+  - Use of helper functions from `utils.py` (e.g. IP validation, protocol names)  
+  - Call of an incident detector to detect security incidents after parsing
 
 - **`log_uploader.py`**  
-  Verantwortlich für die Handhabung des Uploads von Logdateien durch Nutzer:  
-  - Temporäres Speichern der hochgeladenen Datei  
-  - Berechnung eines SHA256-Hashes zur Duplikat-Erkennung  
-  - Prüfung, ob eine Datei mit gleichem Hash bereits existiert (verhindert doppelte Verarbeitung)  
+  Responsible for handling the upload of log files by users:  
+  - Temporary storage of the uploaded file  
+  - Calculation of a SHA256 hash for duplicate detection  
+  - Checking if a file with the same hash already exists (prevents double processing)  
 
 ```
 hasher = hashlib.sha256()
@@ -75,132 +75,131 @@ for chunk in uploaded_file.chunks():
 file_hash = hasher.hexdigest()
 ```
 
-#### Zweck der Hash-Funktion:
+#### Purpose of the Hash Function:
 
-- **Duplikatsvermeidung**: Vor dem Speichern wird geprüft, ob eine Datei mit identischem Inhalt (gleicher Hash) bereits existiert
-- **Streaming-Verarbeitung**: Große Dateien werden chunkweise verarbeitet, um Memory-Overflow zu vermeiden
-- **Integrität**: Der Hash dient als Fingerprint für die Datei-Integrität
+- **Duplicate prevention**: Before saving, it checks if a file with identical content (same hash) already exists
+- **Streaming processing**: Large files are processed in chunks to avoid memory overflow
+- **Integrity**: The hash serves as a fingerprint for file integrity
 
 
-  - Aufruf von `process_log_file()` aus `log_parser.py` zur eigentlichen Logverarbeitung  
-  - Speicherung von Upload-Metadaten und Status (z. B. Anzahl erstellter Einträge, erkannte Incidents) in der Datenbank  
-  - Sicheres Löschen der temporären Datei nach Verarbeitung  
-  - Fehlerbehandlung bei Upload oder Parsing, mit Rückmeldung entsprechender Statuscodes
+  - Call of `process_log_file()` from `log_parser.py` for actual log processing  
+  - Storage of upload metadata and status (e.g. number of created entries, detected incidents) in the database  
+  - Safe deletion of temporary file after processing  
+  - Error handling for upload or parsing, with feedback of corresponding status codes
 
 - **`utils.py`**  
-  Sammlung von Hilfsfunktionen zur Unterstützung der Logverarbeitung:  
-  - `extract_timestamp(line)`: Extrahiert einen Unix-Timestamp aus dem Log und wandelt ihn in ein `timezone-aware` Python `datetime`-Objekt um  
-  - `extract_match(pattern, line, default)`: Führt eine Regex-Suche auf der Logzeile durch und gibt das erste gefundene Match zurück  
-  - `is_valid_ip(ip_address)`: Prüft, ob eine IP-Adresse (IPv4 oder IPv6) gültig ist  
-  - `get_protocol_name(protocol_number)`: Übersetzt Protokollnummern (z. B. "6" → "TCP") in verständliche Namen
+  Collection of helper functions to support log processing:  
+  - `extract_timestamp(line)`: Extracts a Unix timestamp from the log and converts it to a `timezone-aware` Python `datetime` object  
+  - `extract_match(pattern, line, default)`: Performs a regex search on the log line and returns the first found match  
+  - `is_valid_ip(ip_address)`: Checks if an IP address (IPv4 or IPv6) is valid  
+  - `get_protocol_name(protocol_number)`: Translates protocol numbers (e.g. "6" → "TCP") into understandable names
 
 ---
 
-## Arbeitsweise im Detail
+## Working Method in Detail
 
-### Upload und Duplikatserkennung
+### Upload and Duplicate Detection
 
-- Während des Uploads wird die Datei chunkweise gelesen, um Speicherverbrauch gering zu halten.  
-- Ein SHA256-Hash der Datei wird berechnet.  
-- Wenn eine Datei mit identischem Hash bereits verarbeitet wurde, wird die Verarbeitung abgebrochen und ein entsprechender Status zurückgegeben, um doppelte Uploads zu verhindern.
+- During upload, the file is read in chunks to keep memory usage low.  
+- A SHA256 hash of the file is calculated.  
+- If a file with identical hash has already been processed, processing is aborted and a corresponding status is returned to prevent duplicate uploads.
 
-### Logdatei-Verarbeitung
+### Log File Processing
 
-- Die Logdatei wird zeilenweise eingelesen und auf verschiedene Log-Typen untersucht.  
-- Für jeden erkannten Logtyp werden die notwendigen Felder extrahiert und geprüft, ob bereits ein identischer Datenbankeintrag existiert.  
-- Nur neue Einträge werden gespeichert, um Duplikate in der Datenbank zu vermeiden.  
-- Netzwerkpakete (`NETFILTER_PKT`) werden zeitlich gerundet und aggregiert, bevor sie gespeichert werden, um eine effizientere Speicherung zu ermöglichen.
+- The log file is read line by line and examined for different log types.  
+- For each recognized log type, the necessary fields are extracted and checked whether an identical database entry already exists.  
+- Only new entries are saved to avoid duplicates in the database.  
+- Network packets (`NETFILTER_PKT`) are temporally rounded and aggregated before being saved to enable more efficient storage.
+![umlLogprocessor](https://github.com/user-attachments/assets/2d73bc78-6fc7-45e0-afc1-710852671da2)
 
-### Sicherheitsvorfälle (Incidents)
+UML workflow overview:
 
-- Nach dem erfolgreichen Parsen ruft `process_log_file()` den Incident-Detector auf (`detect_incidents()`), der anhand der gespeicherten Daten Sicherheitsvorfälle erkennt.  
-- Die Anzahl der neu erkannten Incidents wird zurückgegeben und im Upload-Datensatz gespeichert.
+### Security Incidents
 
----
-
-## Fehlerbehandlung
-
-- Ungültige oder fehlerhafte Zeilen in der Logdatei werden übersprungen, damit der Gesamtprozess nicht abbricht.  
-- Fehler beim Dateiupload oder in der Verarbeitung werden abgefangen und führen zu einem Fehlerstatus, der dem Nutzer mitgeteilt wird.  
-- Temporäre Dateien werden stets am Ende der Verarbeitung sicher gelöscht, auch bei Fehlern.
+- After successful parsing, `process_log_file()` calls the incident detector (`detect_incidents()`), which detects security incidents based on the stored data.  
+- The number of newly detected incidents is returned and stored in the upload record.
 
 ---
 
-## Beispielablauf
+## Error Handling
 
-1. Ein Nutzer lädt eine Logdatei hoch (`log_uploader.handle_uploaded_log_file()`).  
-2. Die Datei wird temporär gespeichert, und ein SHA256-Hash wird berechnet.  
-3. Der Hash wird gegen bereits verarbeitete Dateien geprüft, um Duplikate zu vermeiden.  
-4. Die Datei wird zeilenweise von `log_parser.process_log_file()` eingelesen und ausgewertet.  
-5. Die extrahierten Daten werden in der Datenbank abgelegt, nur neue Einträge werden hinzugefügt.  
-6. Netzwerkpakete werden aggregiert und ebenfalls gespeichert.  
-7. Ein Incident-Detector wird ausgeführt, der Sicherheitsvorfälle ermittelt.  
-8. Die temporäre Datei wird gelöscht.  
-9. Eine Zusammenfassung (Status, Anzahl der Einträge, erkannte Incidents) wird zurückgegeben.
+- Invalid or faulty lines in the log file are skipped so that the overall process does not abort.  
+- Errors during file upload or processing are caught and lead to an error status that is communicated to the user.  
+- Temporary files are always safely deleted at the end of processing, even in case of errors.
 
 ---
 
+## Example Workflow
 
+1. A user uploads a log file (`log_uploader.handle_uploaded_log_file()`).  
+2. The file is temporarily stored and a SHA256 hash is calculated.  
+3. The hash is checked against already processed files to avoid duplicates.  
+4. The file is read and evaluated line by line by `log_parser.process_log_file()`.  
+5. The extracted data is stored in the database, only new entries are added.  
+6. Network packets are aggregated and also stored.  
+7. An incident detector is executed that determines security incidents.  
+8. The temporary file is deleted.  
+9. A summary (status, number of entries, detected incidents) is returned.
 
+---
 
+## `views.py` / `views/` – API Endpoint Management
 
-## `views.py` / `views/` – API-Endpunkt Management
+In this modular directory, the API endpoints are defined with which log files can be uploaded, processed and analyzed data can be retrieved from the database. The endpoints use Django REST Framework (DRF) and access the models of log processing (`log_processor`) and incident detection (`incident_detector`).
 
-In diesem modularen Verzeichnis werden die API-Endpunkte definiert, mit denen Log-Dateien hochgeladen, verarbeitet und analysierte Daten aus der Datenbank abgerufen werden können. Die Endpunkte nutzen Django REST Framework (DRF) und greifen auf die Modelle der Log-Verarbeitung (`log_processor`) und der Vorfallserkennung (`incident_detector`) zu.
-
-### Verzeichnisstruktur:
+### Directory Structure:
 
 ```
 views/
-├── upload.py          # Log-Datei Upload und Verarbeitung
-├── analytics.py       # Datenanalyse-Endpunkte
-├── config.py          # Konfigurationsmanagement
-├── unified_log.py     # Vereinheitlichte Event-Logs
-├── utils.py           # Hilfsfunktionen
-└── validation.py      # Keycloak-Authentifizierung
+├── upload.py          # Log file upload and processing
+├── analytics.py       # Data analysis endpoints
+├── config.py          # Configuration management
+├── unified_log.py     # Unified event logs
+├── utils.py           # Helper functions
+└── validation.py      # Keycloak authentication
 ```
 
-Das Views-System besteht aus sechs Hauptbereichen:
+The views system consists of six main areas:
 
-1. Upload-Logik über LogFileUploadView
-2. Analytics-Endpoints zur Abfrage verarbeiteter Daten
-3. Konfigurationsmanagement für Incident-Detection
-4. Unified Event System für kombinierte Logs
-5. Utility-Funktionen für Datenverarbeitung
-6. Sicherheitsvalidierung durch Keycloak-Integration
+1. Upload logic via LogFileUploadView
+2. Analytics endpoints for querying processed data
+3. Configuration management for incident detection
+4. Unified event system for combined logs
+5. Utility functions for data processing
+6. Security validation through Keycloak integration
 
-### `upload.py` – Log-Datei Upload und Verarbeitung
+### `upload.py` – Log File Upload and Processing
 
-#### LogFileUploadView – Intelligenter Datei-Upload mit Sicherheitsfeatures
+#### LogFileUploadView – Intelligent File Upload with Security Features
 
-Dieser View erlaubt das Hochladen einer `.log`-Datei über einen POST-Request. Die Datei wird temporär gespeichert und anschließend durch den Service `handle_uploaded_log_file()` verarbeitet. Dabei werden relevante Informationen extrahiert (z. B. IP-Adresse, Benutzername, Zeitstempel).
+This view allows uploading a `.log` file via a POST request. The file is temporarily stored and then processed by the service `handle_uploaded_log_file()`. Relevant information is extracted (e.g. IP address, username, timestamp).
 
 ```
 uploaded_file = request.FILES.get('file') 
 source = request.data.get('source', 'unknown')
-# Authentifizierter Benutzer aus Keycloak
+# Authenticated user from Keycloak
 keycloak_user = request.keycloak_user
 uploaded_by_user = keycloak_user.get('preferred_username')
 ```
 
-#### Sicherheitsvalidierung:
+#### Security Validation:
 
-- Die Datei wird nur akzeptiert, wenn sie auf `.log` endet
-- Keycloak-Authentifizierung ist für alle Uploads zwingend erforderlich
-- Benutzer-Tracking – jeder Upload wird dem authentifizierten Benutzer zugeordnet
-- Comprehensive Logging aller Upload-Aktivitäten
+- The file is only accepted if it ends with `.log`
+- Keycloak authentication is mandatory for all uploads
+- User tracking – every upload is assigned to the authenticated user
+- Comprehensive logging of all upload activities
 
-#### Datei-Integrität durch SHA256-Hash:
- Der im log:uploader.py erstellte Hashwert wird verglichen,falls bereits ein identischer hash existiert wird  eine Fehlermeldung ausgegeben
+#### File Integrity through SHA256 Hash:
+The hash value created in log:uploader.py is compared, if an identical hash already exists, an error message is output
 ```
 if UploadedLogFile.objects.filter(file_hash=file_hash).exists():
-    return Response({"status": "error", "message": "Diese Datei wurde bereits hochgeladen."}, 
+    return Response({"status": "error", "message": "This file has already been uploaded."}, 
                    status=status.HTTP_400_BAD_REQUEST)
 ```
 
-#### Erweiterte Response-Struktur:
+#### Extended Response Structure:
 
-Bei erfolgreicher Verarbeitung wird ein detaillierter Eintrag in UploadedLogFile gespeichert und folgende Informationen zurückgegeben:
+Upon successful processing, a detailed entry is saved in UploadedLogFile and the following information is returned:
 
 ```json
 {
@@ -219,28 +218,28 @@ Bei erfolgreicher Verarbeitung wird ein detaillierter Eintrag in UploadedLogFile
 }
 ```
 
-#### Fehlerbehandlung:
+#### Error Handling:
 
-- Parsing-Fehler werden detailliert geloggt und an den Client mit einem 500er-Status gemeldet
-- Ungültige Dateitypen führen zu einem 400er-Status
-- Duplikate werden mit einer aussagekräftigen Fehlermeldung abgelehnt
+- Parsing errors are logged in detail and reported to the client with a 500 status
+- Invalid file types lead to a 400 status
+- Duplicates are rejected with a meaningful error message
 
-### `analytics.py` – Datenanalyse-Endpunkte
+### `analytics.py` – Data Analysis Endpoints
 
-Diese Datei enthält spezialisierte GET-APIs zur Abfrage der analysierten Datenbankeinträge. Alle Endpunkte unterstützen flexible Zeitfilterung und nutzen die optimierte `get_filtered_queryset`-Funktion aus `utils.py`.
+This file contains specialized GET APIs for querying the analyzed database entries. All endpoints support flexible time filtering and use the optimized `get_filtered_queryset` function from `utils.py`.
 
-#### Verfügbare Endpunkte:
+#### Available Endpoints:
 
-| Endpunkt | Zweck | Spezielle Features |
-|----------|-------|-------------------|
-| `processed_logins` | Benutzer-Login-Analyse | Zeitfilterung, Erfolg/Fehler |
-| `processed_config_changes` | Konfigurationsänderungen | Vollständige Änderungshistorie |
-| `ddos_packets` | DDoS-Angriffsdaten | Feldoptimierung für Performance |
-| `dos_packets` | DoS-Angriffsdaten | Feldoptimierung für Performance |
+| Endpoint | Purpose | Special Features |
+|----------|---------|-------------------|
+| `processed_logins` | User login analysis | Time filtering, success/failure |
+| `processed_config_changes` | Configuration changes | Complete change history |
+| `ddos_packets` | DDoS attack data | Field optimization for performance |
+| `dos_packets` | DoS attack data | Field optimization for performance |
 
-#### Zeitbasierte Filterung:
+#### Time-based Filtering:
 
-Alle Analytics-Endpunkte unterstützen optionale Zeitparameter:
+All analytics endpoints support optional time parameters:
 
 ```
 GET /api/logins/?start=2025-01-01&end=2025-03-01
@@ -248,9 +247,9 @@ GET /api/config-changes/?start=2025-01-15
 GET /api/ddos-incidents/?end=2025-02-28
 ```
 
-#### Performance-Optimierung durch Feldfilterung:
+#### Performance Optimization through Field Filtering:
 
-Für speicherintensive Endpunkte wie `ddos_packets` und `dos_packets` werden nur relevante Felder übertragen:
+For memory-intensive endpoints like `ddos_packets` and `dos_packets`, only relevant fields are transmitted:
 
 ```python
 fields_to_keep = ['timestamp', 'dst_ip_address', 'protocol', 'packets', 'timeDelta', 'sources']
@@ -264,18 +263,18 @@ data = get_filtered_queryset(
 )
 ```
 
-#### Automatische Sortierung:
+#### Automatic Sorting:
 
-- Alle Endpunkte liefern Daten chronologisch sortiert (neueste zuerst)
-- Optimierte Datenbankabfragen durch `order_by('-timestamp')`
+- All endpoints deliver data chronologically sorted (newest first)
+- Optimized database queries through `order_by('-timestamp')`
 
-### `config.py` – Konfigurationsmanagement
+### `config.py` – Configuration Management
 
-#### IncidentConfigAPIView – Live-Konfiguration der Incident-Detection
+#### IncidentConfigAPIView – Live Configuration of Incident Detection
 
-Dieser spezialisierte View ermöglicht die Echtzeit-Konfiguration der Incident-Detection-Parameter ohne Service-Neustart.
+This specialized view enables real-time configuration of incident detection parameters without service restart.
 
-#### Erweiterte Validierungslogik:
+#### Extended Validation Logic:
 
 ```python
 def post(self, request):
@@ -286,9 +285,9 @@ def post(self, request):
     ddos_time_delta = ddos_config.get('time_delta')
 ```
 
-#### Intelligente Mindestzeit-Validierung:
+#### Intelligent Minimum Time Validation:
 
-Das System enforct eine 30-Sekunden-Mindestzeit für `time_delta`-Parameter, basierend auf dem 30-Sekunden-Packet-Window:
+The system enforces a 30-second minimum time for `time_delta` parameters, based on the 30-second packet window:
 
 ```python
 if int(dos_time_delta) < 30:
@@ -300,9 +299,9 @@ if int(dos_time_delta) < 30:
 
 #### Smart Configuration Management:
 
-- **Echtzeit-Vergleich**: Neue Konfiguration wird mit aktueller verglichen
-- **Unnötige Updates vermeiden**: Identische Konfigurationen werden nicht gespeichert
-- **Automatische Incident-Neuberechnung**: Bei Änderungen werden alle Incidents neu bewertet
+- **Real-time comparison**: New configuration is compared with current one
+- **Avoid unnecessary updates**: Identical configurations are not saved
+- **Automatic incident recalculation**: When changes occur, all incidents are re-evaluated
 
 ```python
 current_config, _ = get_current_config()
@@ -313,7 +312,7 @@ result = update_config(new_config)
 last_updated = save_new_config(new_config)
 ```
 
-#### Erweiterte Response-Struktur:
+#### Extended Response Structure:
 
 ```json
 {
@@ -332,13 +331,13 @@ last_updated = save_new_config(new_config)
 }
 ```
 
-### `unified_log.py` – Revolutionäres Event-Aggregation-System
+### `unified_log.py` – Revolutionary Event Aggregation System
 
-#### unified_event_log – Single-Endpoint für alle Sicherheitsereignisse
+#### unified_event_log – Single Endpoint for All Security Events
 
-Dieser Game-Changer-Endpunkt `/api/unified-log/` kombiniert alle Ereignisse (Logins, Logouts, Incidents, Config-Changes) in einer einzigen, zeitlich sortierten Liste.
+This game-changer endpoint `/api/unified-log/` combines all events (logins, logouts, incidents, config changes) in a single, chronologically sorted list.
 
-#### Multi-Model-Aggregation:
+#### Multi-Model Aggregation:
 
 ```python
 models_and_serializers = [
@@ -354,26 +353,26 @@ models_and_serializers = [
 ]
 ```
 
-#### Vereinheitlichte Event-Struktur:
+#### Unified Event Structure:
 
-Jedes Event wird mit standardisierten Feldern angereichert:
+Each event is enriched with standardized fields:
 
-- `event_type`: Klassifizierung ("login", "incident", "config", etc.)
-- `severity`: Risikobewertung ("normal", "warning", "critical")
+- `event_type`: Classification ("login", "incident", "config", etc.)
+- `severity`: Risk assessment ("normal", "warning", "critical")
 
-#### Automatische Severity-Klassifizierung:
+#### Automatic Severity Classification:
 
 ```python
-# Implizit im Serializer:
-# - Erfolgreiche Logins → "normal"
-# - Fehlgeschlagene Logins → "warning"  
-# - Alle Incidents → "critical"
-# - Config-Changes → "normal"
+# Implicit in serializer:
+# - Successful logins → "normal"
+# - Failed logins → "warning"  
+# - All incidents → "critical"
+# - Config changes → "normal"
 ```
 
-#### Intelligente Feldfilterung:
+#### Intelligent Field Filtering:
 
-Nur relevante Felder werden übertragen, um Performance zu optimieren:
+Only relevant fields are transmitted to optimize performance:
 
 ```python
 fields_to_keep = [
@@ -383,9 +382,9 @@ fields_to_keep = [
 ]
 ```
 
-#### Chronologische Sortierung:
+#### Chronological Sorting:
 
-Die finale Liste wird nach Zeitstempel sortiert (neueste zuerst):
+The final list is sorted by timestamp (newest first):
 
 ```python
 sorted_events = sorted(
@@ -395,65 +394,65 @@ sorted_events = sorted(
 )
 ```
 
-**Vorteil:** Clients erhalten mit einem einzigen API-Aufruf einen kompletten Überblick über alle sicherheitsrelevanten Ereignisse, zeitlich geordnet und mit einheitlicher Struktur.
+**Advantage:** Clients receive a complete overview of all security-relevant events with a single API call, chronologically ordered and with uniform structure.
 
-### `utils.py` – Performance-optimierte Hilfsfunktionen
+### `utils.py` – Performance-optimized Helper Functions
 
-#### get_filtered_queryset – Universelle Datenabfrage-Engine
+#### get_filtered_queryset – Universal Data Query Engine
 
-Diese zentrale Funktion standardisiert die Datenabfrage für alle Analytics-Endpunkte:
+This central function standardizes data querying for all analytics endpoints:
 
 ```python
 def get_filtered_queryset(model, serializer_class, start=None, end=None, fields_to_keep=None):
     queryset = model.objects.all()
     
-    # Zeitfilterung
+    # Time filtering
     if start:
         queryset = queryset.filter(timestamp__gte=start)
     if end:
         queryset = queryset.filter(timestamp__lte=end)
     
-    # Automatische Sortierung
+    # Automatic sorting
     queryset = queryset.order_by('-timestamp')
     
-    # Serialisierung
+    # Serialization
     serializer = serializer_class(queryset, many=True)
     data = serializer.data
     
-    # Optionale Feldfilterung
+    # Optional field filtering
     if fields_to_keep:
         return filter_fields(data, fields_to_keep)
     
     return data
 ```
 
-#### filter_fields – Memory-optimierte Feldfilterung
+#### filter_fields – Memory-optimized Field Filtering
 
 ```python
 def filter_fields(data, fields_to_keep):
     return [{k: item[k] for k in fields_to_keep if k in item} for item in data]
 ```
 
-#### Vorteile:
+#### Advantages:
 
-- Konsistente API-Struktur über alle Endpunkte
-- Performance-Optimierung durch selektive Feldübertragung
-- Automatische Sortierung für bessere UX
-- Flexible Zeitfilterung ohne Code-Duplikation
+- Consistent API structure across all endpoints
+- Performance optimization through selective field transmission
+- Automatic sorting for better UX
+- Flexible time filtering without code duplication
 
-### `validation.py` – Enterprise-Security durch Keycloak
+### `validation.py` – Enterprise Security through Keycloak
 
-#### Keycloak JWT-Token-Validierung – Moderne Authentifizierung
+#### Keycloak JWT Token Validation – Modern Authentication
 
-Alle API-Endpunkte sind durch Keycloak JWT-Token-Validierung geschützt:
+All API endpoints are protected by Keycloak JWT token validation:
 
 ```python
 @method_decorator(keycloak_required, name='dispatch')
 class LogFileUploadView(APIView):
-    # Nur authentifizierte Benutzer können zugreifen
+    # Only authenticated users can access
 ```
 
-#### validate_keycloak_token – Robuste Token-Validierung
+#### validate_keycloak_token – Robust Token Validation
 
 ```python
 def validate_keycloak_token(auth_header):
@@ -463,30 +462,30 @@ def validate_keycloak_token(auth_header):
     token = auth_header.split(' ')[1]
 ```
 
-#### Erweiterte Sicherheitsfeatures:
+#### Extended Security Features:
 
-- **Dynamic Public Key Lookup**: Automatischer Abruf der Keycloak-Zertifikate
-- **RSA256-Signaturvalidierung**: Kryptographische Tokenverifizierung
-- **Token-Expiry-Prüfung**: Automatische Ablaufkontrolle
-- **Key-ID-Matching**: Verwendung der korrekten Public Keys
+- **Dynamic Public Key Lookup**: Automatic retrieval of Keycloak certificates
+- **RSA256 Signature Validation**: Cryptographic token verification
+- **Token Expiry Check**: Automatic expiration control
+- **Key ID Matching**: Use of correct public keys
 
 ```python
-# Keycloak public keys holen
+# Get Keycloak public keys
 response = requests.get(f'{KEYCLOAK_URL}/protocol/openid-connect/certs')
 keys_data = response.json().get('keys', [])
 
-# Token Header dekodieren um die kid (key ID) zu bekommen
+# Decode token header to get the kid (key ID)
 unverified_header = jwt.get_unverified_header(token)
 kid = unverified_header.get('kid')
 
-# Den passenden Key finden und validieren
+# Find the matching key and validate
 key_data = None
 for key in keys_data:
     if key.get('kid') == kid:
         key_data = key
         break
 
-# JWK zu PEM konvertieren und Token validieren
+# Convert JWK to PEM and validate token
 public_key = RSAAlgorithm.from_jwk(key_data)
 decoded = jwt.decode(token, public_key, algorithms=['RS256'], audience='account')
 ```
@@ -503,34 +502,34 @@ def keycloak_required(view_func):
         if not user_data:
             return JsonResponse({'error': 'Invalid or missing token'}, status=401)
         
-        # User-Daten an Request anhängen
+        # Attach user data to request
         request.keycloak_user = user_data
         return view_func(request, *args, **kwargs)  
     
     return wrapper
 ```
 
-#### Sicherheitsvorteile:
+#### Security Advantages:
 
-- **Stateless Authentication**: Keine Server-Session erforderlich
-- **Automatische Public-Key-Rotation**: Unterstützt Keycloak-Key-Updates
-- **User-Context-Injection**: Authentifizierte Benutzerdaten automatisch verfügbar
-- **Enterprise-ready**: Skalierbar für Multi-Tenant-Umgebungen
+- **Stateless Authentication**: No server session required
+- **Automatic Public Key Rotation**: Supports Keycloak key updates
+- **User Context Injection**: Authenticated user data automatically available
+- **Enterprise-ready**: Scalable for multi-tenant environments
 
 ## `serializers.py`
 
-Datenstrukturen für die API-Kommunikation
+Data structures for API communication
 
-In diesem Skript werden die Serialisierer definiert. Sie steuern, wie Datenbankobjekte in JSON übersetzt und wieder zurückkonvertiert werden – insbesondere beim Zugriff auf Logdaten über die API-Endpunkte.
+This script defines the serializers. They control how database objects are translated to JSON and converted back – especially when accessing log data via API endpoints.
 
-Das Skript enthält die Klassen, je für ein Datenmodell:
+The script contains the classes, one for each data model:
 
-| Serializer-Klasse | Zweck |
-|-------------------|-------|
-| `UserLoginSerializer` | Für Login‑Ereignisse |
-| `UserLogoutSerializer` | Für Logout‑Ereignisse |
-| `UsysConfigSerializer` | Für Konfigurationsänderungen |
-| `LogFileSerializer` | Für den Upload‑Vorgang von Log‑Dateien |
+| Serializer Class | Purpose |
+|------------------|---------|
+| `UserLoginSerializer` | For login events |
+| `UserLogoutSerializer` | For logout events |
+| `UsysConfigSerializer` | For configuration changes |
+| `LogFileSerializer` | For log file upload process |
 
 ```python
 class Meta:
@@ -538,32 +537,30 @@ class Meta:
     fields = '__all__'
 ```
 
-- Gibt alle Felder des Modells User_Login als JSON zurück.
-- Wird z. B. im View processed_logins verwendet.
+- Returns all fields of the User_Login model as JSON.
+- Used e.g. in the processed_logins view.
 
+For each detected incident type, there is also a separate serializer for structured output of the respective data:
 
+- `BruteforceIncidentSerializer` for brute force attacks  
+- `DosIncidentSerializer` for DoS attacks  
+- `DDosIncidentSerializer` for DDoS attacks  
+- `ConcurrentLoginIncidentSerializer` for concurrent logins  
+- `ConfigIncidentSerializer` for suspicious configuration changes  
 
-Für jeden erkannten Incident-Typ existiert ebensfalls ein eigener Serializer zur strukturierten Ausgabe der jeweiligen Daten:
-
-- `BruteforceIncidentSerializer` für Brute-Force-Angriffe  
-- `DosIncidentSerializer` für DoS-Angriffe  
-- `DDosIncidentSerializer` für DDoS-Angriffe  
-- `ConcurrentLoginIncidentSerializer` für gleichzeitige Logins  
-- `ConfigIncidentSerializer` für verdächtige Konfigurationsänderungen  
-
-Diese Serializer basieren jeweils auf ihren zugehörigen Datenbankmodellen und geben alle Felder (`fields = '__all__'`) aus. Sie ermöglichen eine klare API-Darstellung und erleichtern die Weiterverarbeitung durch Frontend oder andere Systeme.
-Ebenso im `incident_detector.serializers.IncidentDetectorConfigSerializer`, wo durch folgende Voreinstellungen eine automatische Konfiguration erfolgt:
+These serializers are each based on their associated database models and output all fields (`fields = '__all__'`). They enable clear API representation and facilitate further processing by frontend or other systems.
+Also in `incident_detector.serializers.IncidentDetectorConfigSerializer`, where automatic configuration is done through the following defaults:
 - `brute_force`: `attempt_threshold=10`, `time_delta=120`, `repeat_threshold=600`
 - `dos`: `packet_threshold=100`, `time_delta=30`, `repeat_threshold=120`
 - `ddos`: `packet_threshold=30`, `time_delta=30`, `repeat_threshold=60`, `min_sources=2`
 
-Die automatische Konfiguration durch sinnvolle Default-Werte verbessert die Benutzerfreundlichkeit und reduziert den Aufwand für manuelle Einstellungen. Ebenso im incident_detector, wo der IncidentDetectorConfigSerializer für jeden Angriffstyp (Brute-Force, DoS, DDoS) bereits Voreinstellungen mitliefert.
+Automatic configuration through sensible default values improves user-friendliness and reduces the effort for manual settings. Also in the incident_detector, where the IncidentDetectorConfigSerializer already provides defaults for each attack type (brute force, DoS, DDoS).
 
 ## `urls.py` – Routing
 
-### Projekt-URLs (`backend/urls.py`)
+### Project URLs (`backend/urls.py`)
 
-Diese Datei leitet alle Requests, die mit `/api/` beginnen, an die App log_processor weiter:
+This file forwards all requests that start with `/api/` to the log_processor app:
 
 ```python
 from django.contrib import admin
@@ -574,9 +571,9 @@ urlpatterns = [
 ]
 ```
 
-### App-URLs (`log_processor/urls.py`)
+### App URLs (`log_processor/urls.py`)
 
-Hier sind die spezifischen API-Endpunkte der Applikation log_processor definiert:
+Here the specific API endpoints of the log_processor application are defined:
 
 ```python
 from django.urls import path
@@ -594,37 +591,37 @@ urlpatterns = [
 
 ```
 
-| Endpunkt                                | Methode | Beschreibung                                               |
-|-----------------------------------------|---------|------------------------------------------------------------|
-| `/api/logfiles/`                        | POST    | Hochladen einer Log‑Datei                                 |
-| `/api/incidents-config/`                | POS     | Abrufen der aktuellen Schwellenwerte für Incident Detection |
-| `/api/logfiles/processed-logins/`       | GET     | Liste verarbeiteter Login‑Ereignisse                      |
-| `/api/logfiles/config-changes/`         | GET     | Liste erkannter Konfigurationsänderungen                 |
-| `/api/logfiles/unified-event-log/`      | GET     | Kombinierter Event‑Log (Login, Logout, ...)              |
-| `/api/logfiles/dos-packets/`            | GET     | Übersicht erkannter DoS‑Pakete                           |
-| `/api/logfiles/ddos-packets/`           | GET     | Übersicht erkannter DDoS‑Pakete                          |
+| Endpoint                                | Method | Description                                               |
+|-----------------------------------------|--------|-----------------------------------------------------------|
+| `/api/logfiles/`                        | POST   | Upload a log file                                         |
+| `/api/incidents-config/`                | POST   | Get current thresholds for incident detection             |
+| `/api/logfiles/processed-logins/`       | GET    | List of processed login events                           |
+| `/api/logfiles/config-changes/`         | GET    | List of detected configuration changes                   |
+| `/api/logfiles/unified-event-log/`      | GET    | Combined event log (login, logout, ...)                 |
+| `/api/logfiles/dos-packets/`            | GET    | Overview of detected DoS packets                         |
+| `/api/logfiles/ddos-packets/`           | GET    | Overview of detected DDoS packets                        |
 
-## Performance-Features & Optimierungen
+## Performance Features & Optimizations
 
-### Systemweite Performance-Verbesserungen:
+### System-wide Performance Improvements:
 
-- **Lazy Loading**: Daten werden nur bei Bedarf geladen
-- **Selective Serialization**: Nur benötigte Felder werden übertragen
-- **Intelligent Caching**: SHA256-Hash-System verhindert Duplikate
-- **Streaming Processing**: Große Dateien werden chunkweise verarbeitet
-- **Optimized Queries**: Automatische Timestamp-Sortierung auf Datenbankebene
+- **Lazy Loading**: Data is only loaded when needed
+- **Selective Serialization**: Only required fields are transmitted
+- **Intelligent Caching**: SHA256 hash system prevents duplicates
+- **Streaming Processing**: Large files are processed in chunks
+- **Optimized Queries**: Automatic timestamp sorting at database level
 
-### Memory-Management:
+### Memory Management:
 
-- Chunkweise Dateiverarbeitung verhindert Memory-Overflow
-- Feldfilterung reduziert Netzwerk-Traffic
-- Optimierte Serializer minimieren CPU-Last
+- Chunk-wise file processing prevents memory overflow
+- Field filtering reduces network traffic
+- Optimized serializers minimize CPU load
 
 ## Comprehensive Error Handling & Logging
 
-### Detaillierte Protokollierung:
+### Detailed Logging:
 
-Jeder Endpunkt protokolliert wichtige Aktivitäten:
+Each endpoint logs important activities:
 
 ```python
 logger.info(f"Audit log uploaded by {uploaded_by_user}: {uploaded_file.name}")
@@ -634,31 +631,29 @@ logger.exception("Error while processing log file.")
 
 ### Graceful Degradation:
 
-- Aussagekräftige Fehlermeldungen ohne System-Exposition
-- Strukturierte HTTP-Statuscodes für alle Szenarien
-- Automatische Cleanup bei Fehlern (temporäre Dateien)
+- Meaningful error messages without system exposure
+- Structured HTTP status codes for all scenarios
+- Automatic cleanup on errors (temporary files)
 
-## Risiken & Sicherheitsüberlegungen
+## Risks & Security Considerations
 
-### Potentielle Sicherheitsrisiken:
+### Potential Security Risks:
 
-1. **DoS durch große Dateien**: Ein Angreifer könnte durch wiederholtes Hochladen großer Dateien die Serverressourcen (CPU, Diskspace) auslasten.
-   - **Mitigation**: Upload-Größenbegrenzung und Dateityp-Validierung implementiert
-   - **Empfehlung**: Rate-Limiting pro Benutzer hinzufügen
+1. **DoS through large files**: An attacker could exhaust server resources (CPU, disk space) by repeatedly uploading large files.
+   - **Mitigation**: Upload size limitation and file type validation implemented
+   - **Recommendation**: Add rate limiting per user
 
-2. **JWT-Token-Kompromittierung**: Kompromittierte Tokens könnten unbefugten Zugriff ermöglichen.
-   - **Mitigation**: Kurze Token-Lebensdauer und automatische Rotation
-   - **Empfehlung**: Zusätzliche IP-basierte Validierung
+2. **JWT Token Compromise**: Compromised tokens could enable unauthorized access.
+   - **Mitigation**: Short token lifespan and automatic rotation
+   - **Recommendation**: Additional IP-based validation
 
-3. **Memory-Exhaustion**: Sehr große Log-Dateien könnten Memory-Probleme verursachen.
-   - **Mitigation**: Chunk-basierte Verarbeitung implementiert
-   - **Empfehlung**: Maximale Dateigröße pro Upload definieren
+3. **Memory Exhaustion**: Very large log files could cause memory problems.
+   - **Mitigation**: Chunk-based processing implemented
+   - **Recommendation**: Define maximum file size per upload
 
-### Sicherheitsempfehlungen:
+### Security Recommendations:
 
-- Regelmäßige Security-Audits der Keycloak-Konfiguration
-- Monitoring der Upload-Patterns für Anomalie-Erkennung
-- Implementierung von Request-Rate-Limiting
-- Automatische Bereinigung alter temporärer Dateien
-
-
+- Regular security audits of Keycloak configuration
+- Monitoring of upload patterns for anomaly detection
+- Implementation of request rate limiting
+- Automatic cleanup of old temporary files
