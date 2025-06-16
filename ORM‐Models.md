@@ -3,12 +3,12 @@ Database ORM-Models
 This article provides an overview of the database models used in the log_processor and incident_detector Django apps.
 It describes the structure of each model, its fields, and its purpose within the system.
 The models represent both raw log data (e.g. logins, network packets) and detected security incidents (e.g. DoS, bruteforce).
-The relationships between models (e.g. linking logs to incidents) are also documented.
 
-The following sections list all models and their attributes in detail.
+Log Processor Models
 UserLogin
 
-Represents a user login event. Fields:
+Represents a user login event.
+Fields:
 
     timestamp (DateTimeField) – Timestamp of the login
 
@@ -26,7 +26,8 @@ Represents a user login event. Fields:
 
 UserLogout
 
-Represents a user logout event. Fields:
+Represents a user logout event.
+Fields:
 
     timestamp (DateTimeField) – Timestamp of the logout
 
@@ -42,7 +43,8 @@ Represents a user logout event. Fields:
 
 UsysConfig
 
-Represents a system configuration change. Fields:
+Represents a system configuration change.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -66,7 +68,8 @@ Represents a system configuration change. Fields:
 
 UploadedLogFile
 
-Represents a log file upload. Fields:
+Represents a log file upload.
+Fields:
 
     filename (CharField) – Filename
 
@@ -88,7 +91,8 @@ Represents a log file upload. Fields:
 
 NetfilterPackets
 
-Represents logged network packets. Fields:
+Represents logged network packets.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -106,7 +110,8 @@ Represents logged network packets. Fields:
 
 DetectionConfig
 
-Represents detection rules or configurations. Fields:
+Represents detection rules or configurations.
+Fields:
 
     key (CharField) – Configuration key
 
@@ -114,9 +119,11 @@ Represents detection rules or configurations. Fields:
 
     updated_at (DateTimeField) – Last update timestamp
 
+Incident Detector Models
 DosIncident
 
-Represents a detected DoS incident. Fields:
+Represents a detected DoS incident.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -140,7 +147,8 @@ Represents a detected DoS incident. Fields:
 
 DDosIncident
 
-Represents a detected DDoS incident. Fields:
+Represents a detected DDoS incident.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -164,7 +172,8 @@ Represents a detected DDoS incident. Fields:
 
 ConcurrentLoginIncident
 
-Represents detected concurrent logins for the same user. Fields:
+Represents detected concurrent logins for the same user.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -182,7 +191,8 @@ Represents detected concurrent logins for the same user. Fields:
 
 ConfigIncident
 
-Represents suspicious config change activity. Fields:
+Represents suspicious configuration change activity.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -200,7 +210,8 @@ Represents suspicious config change activity. Fields:
 
 BruteforceIncident
 
-Represents a detected bruteforce attack. Fields:
+Represents a detected bruteforce attack.
+Fields:
 
     timestamp (DateTimeField) – Timestamp
 
@@ -224,7 +235,8 @@ Represents a detected bruteforce attack. Fields:
 
 RelatedLog
 
-Links incidents to specific log records. Fields:
+Links incidents to specific log records.
+Fields:
 
     dos_incident (ForeignKey) – Related DoS incident
 
@@ -243,7 +255,6 @@ Links incidents to specific log records. Fields:
     usys_config (ForeignKey) – Related config change
 
     netfilter_packet (ForeignKey) – Related network packet
-
 
 
 
