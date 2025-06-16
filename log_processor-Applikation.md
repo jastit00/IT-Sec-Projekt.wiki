@@ -110,6 +110,7 @@ file_hash = hasher.hexdigest()
 - For each recognized log type, the necessary fields are extracted and checked whether an identical database entry already exists.  
 - Only new entries are saved to avoid duplicates in the database.  
 - Network packets (`NETFILTER_PKT`) are temporally rounded and aggregated before being saved to enable more efficient storage.
+
 UML workflow overview:
 ![umlLogprocessor](https://github.com/user-attachments/assets/2d73bc78-6fc7-45e0-afc1-710852671da2)
 
