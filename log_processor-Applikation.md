@@ -111,10 +111,6 @@ file_hash = hasher.hexdigest()
 - Only new entries are saved to avoid duplicates in the database.  
 - Network packets (`NETFILTER_PKT`) are temporally rounded and aggregated before being saved to enable more efficient storage.
 
-UML workflow overview:
-![umlLogprocessor](https://github.com/user-attachments/assets/2d73bc78-6fc7-45e0-afc1-710852671da2)
-
-
 
 ### Security Incidents
 
@@ -144,6 +140,11 @@ UML workflow overview:
 9. A summary (status, number of entries, detected incidents) is returned.
 
 ---
+
+
+UML workflow overview:
+![umlLogprocessor](https://github.com/user-attachments/assets/2d73bc78-6fc7-45e0-afc1-710852671da2)
+
 
 ## `views.py` / `views/` – API Endpoint Management
 
