@@ -1,11 +1,18 @@
-Database ORM-Models
+# Database ORM-Models
+Author: Vincent Kehl
 
-This article provides an overview of the database models used in the log_processor and incident_detector Django apps.
-It describes the structure of each model, its fields, and its purpose within the system.
-The models represent both raw log data (e.g. logins, network packets) and detected security incidents (e.g. DoS, bruteforce).
+## Motivation
+This documentation describes the structure and purpose of the database ORM models used in log_processor and incident_detector.
+The models enable structured storage of log data and security incidents, forming the data backbone for log analysis and incident detection.
 
-Log Processor Models
-UserLogin
+## Technical Description
+The models are implemented using Django’s ORM.
+They define database tables for storing log events, configuration changes, network packets, and detected security incidents.
+Relationships between models (e.g. linking logs to incidents) are managed via foreign keys.
+
+## Log Processor Models
+
+### UserLogin
 
 Represents a user login event.
 Fields:
@@ -24,7 +31,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-UserLogout
+### UserLogout
 
 Represents a user logout event.
 Fields:
@@ -41,9 +48,9 @@ Fields:
 
     severity (CharField) – Severity level
 
-UsysConfig
+### UsysConfig
 
-Represents a system configuration change.
+Represents a user system configuration change.
 Fields:
 
     timestamp (DateTimeField) – Timestamp
@@ -66,7 +73,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-UploadedLogFile
+### UploadedLogFile
 
 Represents a log file upload.
 Fields:
@@ -89,7 +96,7 @@ Fields:
 
     incident_counts (JSONField) – Counts of incidents by type
 
-NetfilterPackets
+### NetfilterPackets
 
 Represents logged network packets.
 Fields:
@@ -108,7 +115,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-DetectionConfig
+### DetectionConfig
 
 Represents detection rules or configurations.
 Fields:
@@ -119,8 +126,9 @@ Fields:
 
     updated_at (DateTimeField) – Last update timestamp
 
-Incident Detector Models
-DosIncident
+## Incident Detector Models
+
+### DosIncident
 
 Represents a detected DoS incident.
 Fields:
@@ -145,7 +153,7 @@ Fields:
 
     reason (TextField) – Reason description
 
-DDosIncident
+### DDosIncident
 
 Represents a detected DDoS incident.
 Fields:
@@ -170,7 +178,7 @@ Fields:
 
     sources (TextField) – Sources involved
 
-ConcurrentLoginIncident
+### ConcurrentLoginIncident
 
 Represents detected concurrent logins for the same user.
 Fields:
@@ -189,7 +197,7 @@ Fields:
 
     incident_type (CharField) – Incident type
 
-ConfigIncident
+### ConfigIncident
 
 Represents suspicious configuration change activity.
 Fields:
@@ -208,7 +216,7 @@ Fields:
 
     incident_type (CharField) – Incident type
 
-BruteforceIncident
+### BruteforceIncident
 
 Represents a detected bruteforce attack.
 Fields:
@@ -233,7 +241,7 @@ Fields:
 
     incident_type (CharField) – Incident type
 
-RelatedLog
+### RelatedLog
 
 Links incidents to specific log records.
 Fields:
