@@ -1,43 +1,41 @@
-# Modul: Login mit Keycloak
+# Module: Login with Keycloak
 
-Autor: Michaja Hummel, Marcel Nicklaß
+Author: Michaja Hummel, Marcel Nicklaß
 
-## Einführung
+## Introduction
 
 ### Motivation
 
-Login mit Keycloak zur Authentifikation und Authorisierung. Keycloak ist notwendig, um einen sicheren Login zu dem Web-Dashboard zu erhalten. Frontend User Story #3 wurde umgesetzt.
+Login with Keycloak for authentication and authorization. Keycloak is necessary to obtain a secure login to the web dashboard. Frontend User Story #3 has been implemented.
 
-### Terminologie
+### Terminology
 
-- Token: Digitale Bescheinigung, die nach einer erfolgreichen Anmeldung von Keycloak ausgestellt wird. Anwendungen nutzen Tokens, um die Identität eines Benutzers zu überprüfen.
+- Token: Digital certificate issued by Keycloak after successful login. Applications use tokens to verify a user's identity.
 
-- Single Sign-On (SSO): Einmalige Anmeldung, um Zugriff auf mehrere Anwendungen ohne erneute Eingabe der Zugangsdaten zu erhalten.
+- Single Sign-On (SSO): One-time login to access multiple applications without re-entering credentials.
 
-- OAuth 2.0 / OpenID Connect: Industriestandards für Authentifizierung und Autorisierung, die von Keycloak unterstützt werden.
-## Technische Beschreibung
+- OAuth 2.0 / OpenID Connect: Industry standards for authentication and authorization supported by Keycloak.
+## Technical Description
 
-1. Der Benutzer ruft das Web-Dashboard auf.
+1. The user accesses the web dashboard.
 
-2. Die Anwendung leitet den Benutzer automatisch an Keycloak zur Authentifizierung weiter.
+2. The application automatically redirects the user to Keycloak for authentication.
 
-3. Der Benutzer meldet sich auf der Keycloak-Oberfläche mit seinen Zugangsdaten an.
+3. The user logs in to the Keycloak interface with their credentials.
 
-4. Nach erfolgreicher Anmeldung stellt Keycloak ein Token aus.
+4. After successful login, Keycloak issues a token.
 
-5. Die Anwendung überprüft das Token und erlaubt dem Benutzer den Zugriff auf die Anwendung.
+5. The application verifies the token and allows the user to access the application.
 
-6. Rollen und Berechtigungen werden ebenfalls durch Keycloak verwaltet und in die Anwendung übernommen.
+6. Roles and permissions are also managed by Keycloak and transferred to the application.
 
-## 
+##
 
-## Risiken
-- Verfügbarkeitsrisiko: Fällt der Keycloak-Server aus, können sich Benutzer nicht mehr anmelden.
+## Risks
+- Availability risk: If the Keycloak server fails, users will no longer be able to log in.
 
-- Komplexität: Die Einführung von Keycloak erhöht die Komplexität der Systemarchitektur.
+- Complexity: The introduction of Keycloak increases the complexity of the system architecture.
 
-- Integrationsfehler: Fehlerhafte Konfiguration kann zu Sicherheitsproblemen oder Zugangsstörungen führen.
+- Integration errors: Incorrect configuration can lead to security problems or access disruptions.
 
-- Abhängigkeit von externen Komponenten: Wartung und Updates von Keycloak müssen regelmäßig durchgeführt werden, um Sicherheitslücken zu vermeiden.
-
-
+- Dependence on external components: Keycloak must be maintained and updated regularly to avoid security vulnerabilities.
