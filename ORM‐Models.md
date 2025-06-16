@@ -16,7 +16,7 @@ The image shows the ORM entity-relationship (ER) model of the incident_detector 
 
 ## Log Processor Models
 
-### UserLogin
+### `UserLogin`
 
 Represents a user login event.
 Fields:
@@ -35,7 +35,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-### UserLogout
+### `UserLogout`
 
 Represents a user logout event.
 Fields:
@@ -52,7 +52,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-### UsysConfig
+### `UsysConfig`
 
 Represents a user system configuration change.
 Fields:
@@ -77,7 +77,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-### UploadedLogFile
+### `UploadedLogFile`
 
 Represents a log file upload.
 Fields:
@@ -100,7 +100,7 @@ Fields:
 
     incident_counts (JSONField) – Counts of incidents by type
 
-### NetfilterPackets
+### `NetfilterPackets`
 
 Represents logged network packets.
 Fields:
@@ -119,7 +119,7 @@ Fields:
 
     severity (CharField) – Severity level
 
-### DetectionConfig
+### `DetectionConfig`
 
 Represents detection rules or configurations.
 Fields:
@@ -132,7 +132,7 @@ Fields:
 
 ## Incident Detector Models
 
-### DosIncident
+### `DosIncident`
 
 Represents a detected DoS incident.
 Fields:
@@ -157,7 +157,7 @@ Fields:
 
     reason (TextField) – Reason description
 
-### DDosIncident
+### `DDosIncident`
 
 Represents a detected DDoS incident.
 Fields:
@@ -182,7 +182,7 @@ Fields:
 
     sources (TextField) – Sources involved
 
-### ConcurrentLoginIncident
+### `ConcurrentLoginIncident`
 
 Represents detected concurrent logins for the same user.
 Fields:
@@ -201,7 +201,7 @@ Fields:
 
     incident_type (CharField) – Incident type
 
-### ConfigIncident
+### `ConfigIncident`
 
 Represents suspicious configuration change activity.
 Fields:
@@ -220,7 +220,7 @@ Fields:
 
     incident_type (CharField) – Incident type
 
-### BruteforceIncident
+### `BruteforceIncident`
 
 Represents a detected bruteforce attack.
 Fields:
@@ -245,7 +245,7 @@ Fields:
 
     incident_type (CharField) – Incident type
 
-### RelatedLog
+### `RelatedLog`
 
 Links incidents to specific log records.
 Fields:
