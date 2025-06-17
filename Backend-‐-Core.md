@@ -175,13 +175,23 @@ python manage.py test
 ```
 
 
-## API-Endpunkte (`log_processor/views.py`)
+## API Endpoints
 
-|Methode|Endpunkt|Beschreibung|
-|---|---|---|
-|POST|`/api/logfiles/upload/`|Upload von Logdateien|
-|GET|`/api/logfiles/logins/`|Abruf gespeicherter Login-Ereignisse|
-|GET|`/api/logfiles/config-changes/`|Anzeige von Änderungen an Systemkonfigurationen|
-|GET|`/api/logfiles/incidents/`|Rückgabe erkannter Incidents|
+The Django backend provides a set of RESTful API endpoints to support log file processing, incident detection, and security event analysis. These endpoints are consumed by the frontend application and can also be used for integration with other systems or automation tools.
+
+The API follows standard HTTP methods (`GET`, `POST`) and returns data in JSON format. Authentication is required for all endpoints to ensure secure access.
+
+Below is an overview of the available API endpoints provided by `log_processor/views.py`:
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/logfiles/` | Upload a log file |
+| `POST` | `/api/incidents-config/` | Get or update current thresholds for incident detection |
+| `GET` | `/api/logfiles/processed-logins/` | List of processed login events |
+| `GET` | `/api/logfiles/config-changes/` | List of detected configuration changes |
+| `GET` | `/api/logfiles/unified-event-log/` | Combined event log (login, logout, etc.) |
+| `GET` | `/api/logfiles/dos-packets/` | Overview of detected DoS packets |
+| `GET` | `/api/logfiles/ddos-packets/` | Overview of detected DDoS packets |
+| `GET` | `/api/logfiles/incidents/` | List of detected incidents |
 
 
