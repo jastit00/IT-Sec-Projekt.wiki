@@ -194,4 +194,10 @@ Below is an overview of the available API endpoints provided by `log_processor/v
 | `GET` | `/api/logfiles/ddos-packets/` | Overview of detected DDoS packets |
 | `GET` | `/api/logfiles/incidents/` | List of detected incidents |
 
+## Authentication
+
+Authentication and authorization for the backend are handled via **Keycloak**, which issues JSON Web Tokens (JWT) to secure API endpoints. Integration details, including token validation, are documented in the `log_processor` article.
+
+
+
 
