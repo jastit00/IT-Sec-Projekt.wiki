@@ -160,7 +160,6 @@ The following commands are typically used during the initial setup and developme
 | `python manage.py migrate` | Applies migrations and updates the database schema accordingly |
 | `python manage.py runserver` | Starts the Django development server |
 
-**Note:**  
 The command `python manage.py flush` clears all data from the database. This is mainly used for resetting the database during development or testing, not typically during the initial setup.
 
 ## Running Tests
@@ -176,7 +175,6 @@ python manage.py test
 ```
 
 
-
 ## API-Endpunkte (`log_processor/views.py`)
 
 |Methode|Endpunkt|Beschreibung|
@@ -186,76 +184,4 @@ python manage.py test
 |GET|`/api/logfiles/config-changes/`|Anzeige von Änderungen an Systemkonfigurationen|
 |GET|`/api/logfiles/incidents/`|Rückgabe erkannter Incidents|
 
-# **Log Processor**
-## ORM Modelle (`log_processor/models.py`)
-
-### `User_Login`
-Repräsentiert einen Login-Vorgang eines Benutzers.
-**Felder:**
-- `log_type` (`CharField`) – Typ des Log-Ereignisses
-- `timestamp` (`DateTimeField`) – Zeitstempel des Logins
-- `username` (`CharField`) – Benutzername
-- `ip_address` (`GenericIPAddressField`) – Ursprungs-IP-Adresse
-- `terminal` (`CharField`) – Session 
-- `result` (`CharField`) – Ergebnis (success, failure)
-### `User_Logout`
-Repräsentiert ein Logout-Ereignis eines Benutzers.
-**Felder:**
-- `log_type` (`CharField`) – Typ des Log-Ereignisses
-- `timestamp` (`DateTimeField`) – Zeitstempel des Logouts
-- `username` (`CharField`) – Benutzername
-- `terminal` (`CharField`) – Terminalkennung
-- `result` (`CharField`) – Ergebnis 
-### `Usys_Config`
-Erfasst Änderungen an der Systemkonfiguration.
-**Felder:**
-- `log_type` (`CharField`) – Typ des Log-Eintrags
-- `timestamp` (`DateTimeField`) – Zeitpunkt der Änderung
-- `table` (`CharField`) – Betroffene Tabelle
-- `action` (`CharField`) – Durchgeführte Aktion (z. B. update, insert)
-- `key` (`CharField`) – Identifier 
-- `value` (`CharField`) – Neuer oder geänderter Wert
-- `condition` (`CharField`) –  Bedingung
-- `terminal` (`CharField`) – Session
-- `result` (`CharField`) – Ergebnis 
-### `UploadedLogFile`
-Repräsentiert eine hochgeladene Logdatei zur Analyse.
-**Felder:**
-- `filename` (`CharField`) – Dateiname
-- `file_hash` (`CharField`) – Hash zur Erkennung von Duplikaten
-- `source` (`CharField`) – Herkunftssystem oder Kontext
-- `uploaded_by` (`CharField`) – Hochladender Benutzer (optional)
-- `uploaded_at` (`DateTimeField`) – Zeitstempel des Uploads
-- `status` (`CharField`) – Verarbeitungsstatus der Datei
-
-### `NetfilterPkt`
-Repräsentiert eine Netzwerkpaket-Protokollzeile.
-**Felder:**
-- `log_type` (`CharField`) – Typ des Log-Eintrags
-- `timestamp` (`DateTimeField`) – Zeitpunkt 
-- `source_ip` (`GenericIPAddressField`) – Quell-IP-Adresse des Pakets
-- `destination_ip` (`GenericIPAddressField`) – Ziel-IP-Adresse des Pakets
-- `protocol` (`CharField`) – Transportprotokoll als Text (z. B. `"TCP"`, `"UDP"`)
-
-
-# **Incident Detector**
-## ORM Modelle (`incident_detector/models.py`)
-
-### `Incident`
-Repräsentiert einen erkannten Incident, inklusive Kontextinformationen.
-**Felder:**
-- `timestamp` (`DateTimeField`) – Zeitpunkt des Vorfalls
-- `username` (`CharField`) – Benutzername, dem der Vorfall zugeordnet ist
-- `ip_address` (`GenericIPAddressField`) – IP, dem der Vorfall zugeordnet ist
-- `reason` (`TextField`) – Beschreibung der Erkennung
-
-### `Related_Log`
-Verknüpft einen `Incident` mit zugehörigen Logeinträgen. Unterstützt Referenzen auf unterschiedliche Logtypen (z. B. `User_Login`, `Usys_Config`, ...).
-**Felder:**
-- `incident` (`ForeignKey` zu `Incident`) – Zugehöriger Sicherheitsvorfall
-- `user_login` (`ForeignKey` zu `User_Login`, optional) – Referenz auf einen Login-Logeintrag 
-- `usys_config` (`ForeignKey` zu `Usys_Config`, optional) – Referenz auf eine Systemkonfigurationsänderung 
-    
-
-Nur einer der Felder `user_login` oder `usys_config` ist normalerweise gesetzt.
 
