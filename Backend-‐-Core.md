@@ -148,7 +148,41 @@ ENGINE: Specifies the database backend used, in this case, PostgreSQL.
 
 NAME, USER, PASSWORD, HOST, PORT: These values are dynamically loaded from environment variables for enhanced security and flexibility.
 
+
+
+## Project Setup
+
+The following commands are typically used during the initial setup and development of the project:
+
+| Command | Description |
+|----------|-------------|
+| `python manage.py makemigrations` | Generates migration files based on changes to the data models |
+| `python manage.py migrate` | Applies migrations and updates the database schema accordingly |
+| `python manage.py runserver` | Starts the Django development server |
+
+**Note:**  
+The command `python manage.py flush` clears all data from the database. This is mainly used for resetting the database during development or testing, not typically during the initial setup.
+
+## Running Tests
+
+Unit tests are implemented in:
+
+- `log_processor/tests.py`
+- `incident_detector/tests.py`
+
+All tests can be executed using:
+```bash
+python manage.py test
+
+
+
+
+
+
+
+
 ## Projektsetup
+
 
 | Befehl                            | Beschreibung                                   |
 | --------------------------------- | ---------------------------------------------- |
