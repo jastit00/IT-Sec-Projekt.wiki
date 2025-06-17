@@ -1,5 +1,4 @@
 Author: Yunis Ghazali
-# Django Test Suite Documentation
 
 ## Overview
 
