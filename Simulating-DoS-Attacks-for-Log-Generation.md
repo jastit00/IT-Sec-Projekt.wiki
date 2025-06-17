@@ -3,17 +3,17 @@ Author: Vincent Kehl
 
 # Simulating DoS Attacks for Log Generation  
 
-This article describes how a Denial-of-Service (DoS) attack was simulated in a controlled environment using the **IRF1401 firewall** to generate realistic audit log files. These logs are used for testing and validating the incident detection functionality of the backend system.
+This article describes how a Denial-of-Service (DoS) attack was simulated in a controlled environment using the **IRF1401 firewall** to generate realistic audit log files for backend incident detection functionality.
 
 ## Purpose  
 
-The simulation aimed to:
+The simulation was designed to:
 - Generate log entries that mimic DoS attack patterns.
 - Validate the detection logic of the backend system under realistic traffic conditions.
 
 ## Firewall Configuration  
 
-A packet filter was configured on the IRF1401 firewall with **logging enabled for all packets** passing through the firewall. This ensured that both legitimate and malicious traffic were recorded in the audit logs.  
+A packet filter was configured on the IRF1401 firewall with **Audit-Log  enabled for all packets** passing through the firewall. This ensured that both legitimate and malicious traffic were recorded in the audit logs.  
 
 Here is the IP configuration of the LAN and WAN interfaces on the firewall:  
 
