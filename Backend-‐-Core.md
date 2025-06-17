@@ -19,31 +19,45 @@ IT-Security-Projekt/
 │   manage.py
 │
 ├───backend/
-│    asgi.py
-│    settings.py
-│    urls.py
-│    wsgi.py
-│    __init__.py
+│   │   asgi.py
+│   │   settings.py
+│   │   urls.py
+│   │   wsgi.py
 │
 ├───log_processor/
-│    admin.py
-│    apps.py
-│    models.py
-│    serializers.py
-│    services.py
-│    tests.py
-│    urls.py
-│    views.py
-│    __init__.py
+│   │   apps.py
+│   │   models.py
+│   │   serializers.py
+│   │   tests.py
+│   │   urls.py
+│   │
+│   ├───services/
+│   │   │   log_parser.py
+│   │   │   log_uploader.py
+│   │   │   utils.py
+│   │
+│   └───views/
+│       │   analytics.py
+│       │   config.py
+│       │   unified_log.py
+│       │   upload.py
+│       │   utils.py
+│       │   validation.py
 │
 └───incident_detector/
-     admin.py
-     apps.py
-     models.py
-     serializers.py
-     services.py
-     tests.py
-     __init__.py
+    │   apps.py
+    │   models.py
+    │   serializers.py
+    │   services.py
+    │   tests.py
+    │
+    ├───services/
+    │   │   bruteforce.py
+    │   │   concurrent_login.py
+    │   │   critical_config.py
+    │	│   ddos.py
+    │   │   detection.py
+    │   │   utils.py
 ```
 
 ## Technologien
