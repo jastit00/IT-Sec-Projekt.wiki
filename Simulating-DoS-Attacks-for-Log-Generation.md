@@ -8,9 +8,8 @@ This article describes how a Denial-of-Service (DoS) attack was simulated in a c
 ## Purpose  
 
 The simulation aimed to:
-- Generate log entries that mimic DoS and DDoS attack patterns.
+- Generate log entries that mimic DoS attack patterns.
 - Validate the detection logic of the backend system under realistic traffic conditions.
-- Test the firewall’s ability to log and audit high-volume traffic events.
 
 ## Firewall Configuration  
 
@@ -26,9 +25,9 @@ Here is the IP configuration of the LAN and WAN interfaces on the firewall:
 
 The DoS attack was simulated using **hping3** from a separate host. The command sent a SYN flood to overwhelm the target service:  
 
-\`\`\`bash
+```bash
 sudo hping3 -S --flood -p 80 TARGET_IP
-\`\`\`
+```
 - `-S`: Send SYN packets.
 - `--flood`: Send packets as fast as possible.
 - `-p 80`: Target port 80 (HTTP).
@@ -38,9 +37,9 @@ sudo hping3 -S --flood -p 80 TARGET_IP
 
 To simulate legitimate high-volume HTTP traffic, **ApacheBench (ab)** was used to send 10,000 HTTP requests to the target:
 
-\`\`\`bash
+```bash
 ab -n 10000 http://TARGET_IP:8000/
-\`\`\`
+```
 - `-n 10000`: Number of requests to perform.
 - `TARGET_IP:8000`: Address and port of the HTTP server.
 
@@ -48,7 +47,7 @@ ab -n 10000 http://TARGET_IP:8000/
 
 A simple HTTP server (Flask + Waitress) was running on the target machine:
 
-\`\`\`python
+```python
 from flask import Flask
 app = Flask(__name__)
 
@@ -59,7 +58,7 @@ def index():
 if __name__ == '__main__':
     from waitress import serve
     serve(app, host='0.0.0.0', port=8000)
-\`\`\`
+```
 
 ## Traffic Statistics  
 
@@ -71,40 +70,16 @@ The following shows the traffic statistics on the WAN interface during the simul
 
 Here is the diagram of the whole setup:  
 
-\`\`\`
-[Attacker Host (hping3, ab)] --> [IRF1401 Firewall with Packet Filter + Logging] --> [Target Machine (Flask server)]
-\`\`\`
 
-## Example Log File  
+## Produced Example Log File  
 
 The following are example entries from the generated audit log file during the simulation:
 
-\`\`\`
+```
+...
 type=NETFILTER_PKT msg=audit(1747246515.310:49415): mark=0x0 saddr=172.16.0.2 daddr=192.168.0.88 proto=6
 type=NETFILTER_PKT msg=audit(1747246515.310:49416): mark=0x0 saddr=172.16.0.2 daddr=192.168.0.88 proto=6
-...
 type=NETFILTER_PKT msg=audit(1747246515.310:49457): mark=0x0 saddr=172.16.0.2 daddr=192.168.0.88 proto=6
-\`\`\`
+...
+```
 
-## Log File Collection  
-
-The IRF1401 audit logs were collected and filtered to create test log files:
-
-\`\`\`bash
-grep NETFILTER_PKT /path/to/firewall/log > dos_attack.log
-\`\`\`
-
-This file was then uploaded to the backend for processing:
-
-\`\`\`bash
-curl -X POST -F "file=@dos_attack.log" http://localhost:8000/api/logfiles/
-\`\`\`
-
-## Notes  
-
-- The simulation was performed in an isolated environment.
-- No external systems or networks were impacted.
-- The generated log file is stored in:
-  \`\`\`
-  incident_detector/tests_logs/single_clear_dos_attack.log
-  \`\`\`
