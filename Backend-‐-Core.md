@@ -1,16 +1,16 @@
 Autor: Vincent Kehl 
 
+The backend is responsible for processing log data, analyzing security-relevant events, and providing the corresponding interfaces. The implementation is based on two core Django applications:
 
-
-Das Backend ist verantwortlich für die Verarbeitung von Logdaten, die Analyse sicherheitsrelevanter Ereignisse und die Bereitstellung entsprechender Schnittstellen. Die Umsetzung erfolgt über zwei zentrale Django-Anwendungen:
 ### `log_processor`
-- Kümmert sich um das Einlesen und Prüfen eingehender Logdateien.
-- Extrahiert Anmeldevorgänge und Änderung in den Systemeinstellungen.
-- Wandelt Rohdaten in eine strukturierte Form um und speichert sie in der Datenbank.
+- Handles the import and validation of incoming log files.
+- Extracts login activities and changes to system settings.
+- Converts raw data into a structured format and stores it in the database.
+
 ### `incident_detector`
-- Analysiert die gespeicherten Logs auf sicherheitskritische Aktivitäten.
-- Erkennt verdächtige Muster wie mehrfache fehlgeschlagene Loginversuche oder ungewöhnliche Änderungen an Konfigurationen auf.
-- Generiert Incidents aus den sicherheitskritischen Events.
+- Analyzes the stored logs for security-critical activities.
+- Detects suspicious patterns such as multiple failed login attempts or unusual configuration changes.
+- Generates incidents from the identified security-critical events.
 
 ## Projektstruktur
 ```
