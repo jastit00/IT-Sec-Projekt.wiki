@@ -1,5 +1,5 @@
 
-Author: Vincent Kehl  
+Author: Vincent K  
 
 This article describes how a Denial-of-Service (DoS) attack was simulated in a controlled environment using the **IRF1401 firewall** to generate realistic audit log files for backend incident detection functionality.
 
