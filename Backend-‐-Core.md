@@ -70,7 +70,7 @@ IT-Security-Projekt/
 - **PyJWT (jwt)** – Handles encoding, decoding, and verification of JSON Web Tokens (JWT) for authentication and authorization.
 - **cryptography** – Provides cryptographic primitives and algorithms for secure data handling.
 - **requests** – A simple and powerful HTTP client for interacting with external APIs and services.
-- **functools** – Supplies higher-order functions and decorators to improve code structure and reusability.
+
 
 | Library | Purpose |
 |---------|---------|
@@ -83,13 +83,9 @@ IT-Security-Projekt/
 | `os`, `tempfile` | File system operations, temporary file handling |
 | `logging` | Application logging and debugging |
 | `python-dotenv` | Management of environment variables |
-| `jwt` / `PyJWT` | Encoding, decoding, and validating JSON Web Tokens (JWTs) |
-| `jwt.algorithms.RSAAlgorithm` | RSA-based signing and verification of JWTs |
+| `PyJWT` | Encoding, decoding, and validating JSON Web Tokens (JWTs) |
 | `requests` | HTTP client for making external API calls (e.g. fetching public keys for JWT verification) |
-| `functools.wraps` | Used in decorators to preserve function metadata (name, docstring, etc.) |
 | `cryptography` | Cryptographic operations for secure data handling |
-
-
 
 
 ## CORS-Einstellungen
