@@ -15,49 +15,49 @@ The backend is responsible for processing log data, analyzing security-relevant 
 ## Projektstruktur
 ```
 IT-Security-Projekt/
-│   .env                    # Env config
-│   manage.py                # Django CLI
+│   .env
+│   manage.py
 │
-├───backend/
-│   │   asgi.py              # ASGI entry
-│   │   settings.py          # Django settings
-│   │   urls.py              # URL routes
-│   │   wsgi.py              # WSGI entry
+├───backend/                 # Django core settings and entry points
+│   │   asgi.py
+│   │   settings.py
+│   │   urls.py
+│   │   wsgi.py
 │
-├───log_processor/
-│   │   apps.py              # App config
-│   │   models.py            # DB models
-│   │   serializers.py       # API serializers
-│   │   tests.py             # Tests
-│   │   urls.py              # App URLs
+├───log_processor/           # App for log upload and processing
+│   │   apps.py
+│   │   models.py
+│   │   serializers.py
+│   │   tests.py
+│   │   urls.py
 │   │
-│   ├───services/
-│   │   │   log_parser.py    # Parse logs
-│   │   │   log_uploader.py  # Upload logs
-│   │   │   utils.py         # Helpers
+│   ├───services/            # Log processing business logic
+│   │   │   log_parser.py
+│   │   │   log_uploader.py
+│   │   │   utils.py
 │   │
-│   └───views/
-│       │   analytics.py     # Log analytics
-│       │   config.py        # Config views
-│       │   unified_log.py   # Unified logs
-│       │   upload.py        # Upload views
-│       │   utils.py         # View helpers
-│       │   validation.py    # Validate logs
+│   └───views/               # API views for log handling
+│       │   analytics.py
+│       │   config.py
+│       │   unified_log.py
+│       │   upload.py
+│       │   utils.py
+│       │   validation.py
 │
-└───incident_detector/
-    │   apps.py              # App config
-    │   models.py            # DB models
-    │   serializers.py       # API serializers
-    │   services.py          # Shared logic
-    │   tests.py             # Tests
+└───incident_detector/       # App for incident detection
+    │   apps.py
+    │   models.py
+    │   serializers.py
+    │   services.py
+    │   tests.py
     │
-    ├───services/
-    │   │   bruteforce.py    # Brute force detection
-    │   │   concurrent_login.py  # Concurrent login detection
-    │   │   critical_config.py   # Config change detection
-    │   │   ddos.py              # DDoS detection
-    │   │   detection.py         # Main detection
-    │   │   utils.py             # Helpers
+    ├───services/            # Detection logic modules
+    │   │   bruteforce.py
+    │   │   concurrent_login.py
+    │   │   critical_config.py
+    │   │   ddos.py
+    │   │   detection.py
+    │   │   utils.py
 ```
 
 ## Technologien
