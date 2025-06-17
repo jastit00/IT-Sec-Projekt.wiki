@@ -1,5 +1,4 @@
-# Database ORM-Models
-Author: Vincent Kehl
+Author: Vincent K
 
 ## Motivation
 This documentation describes the structure and purpose of the database ORM models used in log_processor and incident_detector.
