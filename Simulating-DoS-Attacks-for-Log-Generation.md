@@ -68,8 +68,9 @@ The following shows the traffic statistics on the WAN interface during the simul
 
 ## Setup Diagram  
 
-Here is the diagram of the whole setup:  
+Here is the diagram of the simplified setup:  
 
+![Untitled Diagram drawio](https://github.com/user-attachments/assets/92cc69bb-abf7-4022-9f0b-5ca5e592f2fa)
 
 ## Produced Example Log File  
 
