@@ -12,7 +12,7 @@ The backend is responsible for processing log data, analyzing security-relevant 
 - Detects suspicious patterns such as multiple failed login attempts or unusual configuration changes.
 - Generates incidents from the identified security-critical events.
 
-## Projektstruktur
+## Project Structure
 ```
 IT-Security-Projekt/
 │   .env
@@ -67,19 +67,29 @@ IT-Security-Projekt/
 - **PostgreSQL** – Relationale Datenbank zur Speicherung der Logdaten 
 - **dotenv** – Verwaltung von Umgebungsvariablen
 
-|Bibliothek|Zweck|
-|---|---|
-|`Django`|Zentrales Backend-Framework|
-|`djangorestframework`|API-Anfragen (Serialisierung, Views, Request-Handling)|
-|`django-cors-headers`|Unterstützung für Cross-Origin Resource Sharing (CORS)|
-|`psycopg2-binary`|PostgreSQL-Adapter für die Anbindung von Django an die Datenbank|
-|`re`|Reguläre Ausdrücke|
-|`datetime`|Operationen mit Datum ind Uhrzeit|
-|`timezone`|Zeitstempel-Verarbeitung|
-|`os`|Dateisystem- und Pfadoperationen|
-|`logging`|Logging und Debugging|
-|`tempfile`|Erzeugung temporärer Dateien|
-|`python-dotenv`|Einbindung und Verwaltung von Umgebungsvariablen|
+<html><body>
+<!--StartFragment--><html><head></head><body>
+Library | Purpose
+-- | --
+Django | Core backend framework providing ORM, routing, and request handling
+djangorestframework | REST API request/response management, serialization
+django-cors-headers | Enables Cross-Origin Resource Sharing (CORS)
+psycopg2-binary | PostgreSQL adapter for Django
+re | Regular expression operations
+datetime, timezone | Date, time, and timezone-aware timestamp processing
+os, tempfile | File system operations, temporary file handling
+logging | Application logging and debugging
+python-dotenv | Management of environment variables
+jwt / PyJWT | Encoding, decoding, and validating JSON Web Tokens (JWTs)
+jwt.algorithms.RSAAlgorithm | RSA-based signing and verification of JWTs
+requests | HTTP client for making external API calls (e.g. fetching public keys for JWT verification)
+functools.wraps | Used in decorators to preserve function metadata (name, docstring, etc.)
+cryptography | Cryptographic operations for secure data handling
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
 
 ## CORS-Einstellungen
 Die Middleware django-cors-headers wurde integriert um Cross-Origin-Anfragen vom Angular-Frontend zuzulassen:
