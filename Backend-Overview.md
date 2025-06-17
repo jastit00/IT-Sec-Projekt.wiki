@@ -1,4 +1,4 @@
-Author: Vincent Kehl 
+Author: Vincent K
 
 The backend is responsible for processing log data, analyzing security-relevant events, and providing the corresponding interfaces. The implementation is based on two core Django applications:
 
