@@ -1,4 +1,4 @@
-Autor: Vincent Kehl 
+Author: Vincent Kehl 
 
 The backend is responsible for processing log data, analyzing security-relevant events, and providing the corresponding interfaces. The implementation is based on two core Django applications:
 
@@ -88,14 +88,18 @@ IT-Security-Projekt/
 | `cryptography` | Cryptographic operations for secure data handling |
 
 
-## CORS-Einstellungen
-Die Middleware django-cors-headers wurde integriert um Cross-Origin-Anfragen vom Angular-Frontend zuzulassen:
+## CORS-Settings
+The middleware django-cors-headers was integrated to enable Cross-Origin Resource Sharing (CORS), allowing the Angular frontend to communicate with the Django backend during development. The configuration ensures that requests from specific origins, headers, and methods are accepted while maintaining proper security controls.
 
+CORS_ALLOWED_ORIGINS defines the allowed origins for cross-origin requests. In this case, requests from the Angular development server (both localhost and 127.0.0.1 on port 4200) are permitted:
 ```python
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
     "http://127.0.0.1:4200",
 ]
+```
+
+```python
 CORS_ALLOW_HEADERS = [
     'accept',
     'accept-encoding',
