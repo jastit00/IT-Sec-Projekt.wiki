@@ -15,49 +15,49 @@ The backend is responsible for processing log data, analyzing security-relevant 
 ## Projektstruktur
 ```
 IT-Security-Projekt/
-│   .env
-│   manage.py
+│   .env                    # Env config
+│   manage.py                # Django CLI
 │
 ├───backend/
-│   │   asgi.py
-│   │   settings.py
-│   │   urls.py
-│   │   wsgi.py
+│   │   asgi.py              # ASGI entry
+│   │   settings.py          # Django settings
+│   │   urls.py              # URL routes
+│   │   wsgi.py              # WSGI entry
 │
 ├───log_processor/
-│   │   apps.py
-│   │   models.py
-│   │   serializers.py
-│   │   tests.py
-│   │   urls.py
+│   │   apps.py              # App config
+│   │   models.py            # DB models
+│   │   serializers.py       # API serializers
+│   │   tests.py             # Tests
+│   │   urls.py              # App URLs
 │   │
 │   ├───services/
-│   │   │   log_parser.py
-│   │   │   log_uploader.py
-│   │   │   utils.py
+│   │   │   log_parser.py    # Parse logs
+│   │   │   log_uploader.py  # Upload logs
+│   │   │   utils.py         # Helpers
 │   │
 │   └───views/
-│       │   analytics.py
-│       │   config.py
-│       │   unified_log.py
-│       │   upload.py
-│       │   utils.py
-│       │   validation.py
+│       │   analytics.py     # Log analytics
+│       │   config.py        # Config views
+│       │   unified_log.py   # Unified logs
+│       │   upload.py        # Upload views
+│       │   utils.py         # View helpers
+│       │   validation.py    # Validate logs
 │
 └───incident_detector/
-    │   apps.py
-    │   models.py
-    │   serializers.py
-    │   services.py
-    │   tests.py
+    │   apps.py              # App config
+    │   models.py            # DB models
+    │   serializers.py       # API serializers
+    │   services.py          # Shared logic
+    │   tests.py             # Tests
     │
     ├───services/
-    │   │   bruteforce.py
-    │   │   concurrent_login.py
-    │   │   critical_config.py
-    │	│   ddos.py
-    │   │   detection.py
-    │   │   utils.py
+    │   │   bruteforce.py    # Brute force detection
+    │   │   concurrent_login.py  # Concurrent login detection
+    │   │   critical_config.py   # Config change detection
+    │   │   ddos.py              # DDoS detection
+    │   │   detection.py         # Main detection
+    │   │   utils.py             # Helpers
 ```
 
 ## Technologien
