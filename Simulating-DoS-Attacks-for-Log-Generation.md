@@ -19,6 +19,10 @@ Here is the IP configuration of the LAN and WAN interfaces on the firewall:
 
 <img width="240" alt="IP_config" src="https://github.com/user-attachments/assets/8b6aa461-9ef9-4564-a2c0-09692f1707a2" />  
 
+And here is a screenshot of the configured packet filter rule:
+
+<img width="515" alt="paketfilter" src="https://github.com/user-attachments/assets/e77fb9de-9a07-4bf5-aa6c-e63f96c455cf" />
+
 ## Traffic Simulation  
 
 ### SYN Flood  
