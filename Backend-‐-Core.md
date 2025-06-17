@@ -60,35 +60,36 @@ IT-Security-Projekt/
     │   │   utils.py
 ```
 
-## Technologien
-- **Python** – Programmiersprache 
-- **Django** – Web-Framework mit ORM zur Datenbankanbindung
-- **Django REST Framework** – Modul zur Umsetzung von RESTful-APIs und zur Verarbeitung von Anfragen
-- **PostgreSQL** – Relationale Datenbank zur Speicherung der Logdaten 
-- **dotenv** – Verwaltung von Umgebungsvariablen
+## Technologies
 
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Library | Purpose
--- | --
-Django | Core backend framework providing ORM, routing, and request handling
-djangorestframework | REST API request/response management, serialization
-django-cors-headers | Enables Cross-Origin Resource Sharing (CORS)
-psycopg2-binary | PostgreSQL adapter for Django
-re | Regular expression operations
-datetime, timezone | Date, time, and timezone-aware timestamp processing
-os, tempfile | File system operations, temporary file handling
-logging | Application logging and debugging
-python-dotenv | Management of environment variables
-jwt / PyJWT | Encoding, decoding, and validating JSON Web Tokens (JWTs)
-jwt.algorithms.RSAAlgorithm | RSA-based signing and verification of JWTs
-requests | HTTP client for making external API calls (e.g. fetching public keys for JWT verification)
-functools.wraps | Used in decorators to preserve function metadata (name, docstring, etc.)
-cryptography | Cryptographic operations for secure data handling
+- **Python** – The primary programming language used for backend development.
+- **Django** – A web framework that provides a robust ORM for database interaction and a modular architecture for scalable web applications.
+- **Django REST Framework** – Used for building RESTful APIs and managing HTTP requests and responses.
+- **PostgreSQL** – A relational database system for securely storing log data.
+- **dotenv (python-dotenv)** – Loads environment variables from configuration files for secure and flexible deployment.
+- **PyJWT (jwt)** – Handles encoding, decoding, and verification of JSON Web Tokens (JWT) for authentication and authorization.
+- **cryptography** – Provides cryptographic primitives and algorithms for secure data handling.
+- **requests** – A simple and powerful HTTP client for interacting with external APIs and services.
+- **functools** – Supplies higher-order functions and decorators to improve code structure and reusability.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Library | Purpose |
+|---------|---------|
+| `Django` | Core backend framework providing ORM, routing, and request handling |
+| `djangorestframework` | REST API request/response management, serialization |
+| `django-cors-headers` | Enables Cross-Origin Resource Sharing (CORS) |
+| `psycopg2-binary` | PostgreSQL adapter for Django |
+| `re` | Regular expression operations |
+| `datetime`, `timezone` | Date, time, and timezone-aware timestamp processing |
+| `os`, `tempfile` | File system operations, temporary file handling |
+| `logging` | Application logging and debugging |
+| `python-dotenv` | Management of environment variables |
+| `jwt` / `PyJWT` | Encoding, decoding, and validating JSON Web Tokens (JWTs) |
+| `jwt.algorithms.RSAAlgorithm` | RSA-based signing and verification of JWTs |
+| `requests` | HTTP client for making external API calls (e.g. fetching public keys for JWT verification) |
+| `functools.wraps` | Used in decorators to preserve function metadata (name, docstring, etc.) |
+| `cryptography` | Cryptographic operations for secure data handling |
+
+
 
 
 ## CORS-Einstellungen
