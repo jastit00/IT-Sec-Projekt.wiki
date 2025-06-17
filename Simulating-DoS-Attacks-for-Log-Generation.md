@@ -35,7 +35,7 @@ sudo hping3 -S --flood -p 80 TARGET_IP
 
 ### HTTP Request Flood  
 
-To simulate legitimate high-volume HTTP traffic, **ApacheBench (ab)** was used to send 10,000 HTTP requests to the target:
+To simulate legitimate high-volume HTTP traffic, **ApacheBench (ab)** was alsu used to do HTTP requests to the target:
 
 ```bash
 ab -n 10000 http://TARGET_IP:8000/
