@@ -98,7 +98,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:4200",
 ]
 ```
-
 CORS_ALLOW_HEADERS specifies which HTTP headers are permitted in cross-origin requests. This includes common headers such as Authorization, Content-Type, X-CSRFToken, and others needed for secure communication:
 ```python
 CORS_ALLOW_HEADERS = [
@@ -113,12 +112,10 @@ CORS_ALLOW_HEADERS = [
     'x-requested-with',
 ]
 ```
-
-The following Code enables the use of credentials such as cookies or authorization headers in cross-origin requests.
+CORS_ALLOW_CREDENTIALS enables the use of credentials such as cookies or authorization headers in cross-origin requests.
 ```python
 CORS_ALLOW_CREDENTIALS = True  
 ```
-
 CORS_ALLOW_METHODS lists the HTTP methods that are allowed for cross-origin requests. This configuration supports the typical CRUD operations:
 ```python
 CORS_ALLOW_METHODS = [
