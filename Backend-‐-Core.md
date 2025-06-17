@@ -127,9 +127,10 @@ CORS_ALLOW_METHODS = [
     "OPTIONS"
 ]
 ```
+## Database Settings
+The database credentials are not hard-coded into the source code. Instead, they are securely stored in a .env file. These environment variables are loaded in settings.py using os.environ.get(), ensuring that sensitive information like usernames, passwords, and connection details are kept separate from the codebase and version control.
 
-## Datenbank Einstellungen
-Zugangsdaten zur Datenbank werden nicht direkt im Quellcode hinterlegt, sondern sicher in einer `.env`-Datei gespeichert. Diese Variablen werden in `settings.py` mit `os.environ.get()` geladen. 
+The database configuration is as follows:
 
 ```python
 DATABASES = {
@@ -143,6 +144,9 @@ DATABASES = {
     }
 }
 ```
+ENGINE: Specifies the database backend used, in this case, PostgreSQL.
+
+NAME, USER, PASSWORD, HOST, PORT: These values are dynamically loaded from environment variables for enhanced security and flexibility.
 
 ## Projektsetup
 
