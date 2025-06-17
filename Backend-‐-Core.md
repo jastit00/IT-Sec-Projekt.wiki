@@ -173,33 +173,9 @@ Unit tests are implemented in:
 All tests can be executed using:
 ```bash
 python manage.py test
-
-
-
-
-
-
-
-
-## Projektsetup
-
-
-| Befehl                            | Beschreibung                                   |
-| --------------------------------- | ---------------------------------------------- |
-| `python manage.py flush`          | Löscht alle Daten aus der Datenbank            |
-| `python manage.py makemigrations` | Erstellt Migrationsdateien basierend auf Änderungen an den Datenmodellen |
-| `python manage.py migrate`        | Führt die Migrationen aus und aktualisiert die Datenbankstruktur entsprechend |
-| `python manage.py runserver`      | Startet den Django-Webserver                  |
-
-## Tests
-Die Unit-Tests befinden sich in:
-- `log_processor/tests.py`
-- `incident_detector/tests.py`
-
-Alle Tests können mit folgendem Befehl ausgeführt werden:
-```bash
-python manage.py test
 ```
+
+
 
 ## API-Endpunkte (`log_processor/views.py`)
 
