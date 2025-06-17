@@ -66,7 +66,8 @@ if __name__ == '__main__':
 
 The following shows the traffic statistics on the WAN interface during the simulation:  
 
-![4b9401e7-af76-45ea-8159-9b7e82769f35](https://github.com/user-attachments/assets/b4eef476-b629-4c9f-aa96-40a2bfbdacd5)  
+<img src="https://github.com/user-attachments/assets/b4eef476-b629-4c9f-aa96-40a2bfbdacd5" width="400" />
+
 
 ## Setup Diagram  
 
