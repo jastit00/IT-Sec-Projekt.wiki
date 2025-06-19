@@ -1,4 +1,5 @@
-# Frontend "Testing"
+Author: Michaja Hummel
+
 ## Beschreibung der Benutzereingaben und der zu erwartenden Ergebnisse
 
 ### 1. Öffnen des Dashboards
