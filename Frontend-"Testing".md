@@ -1,7 +1,7 @@
 # Frontend "Testing"
 ## Beschreibung der Benutzereingaben und der zu erwartenden Ergebnisse
 
-**1. Öffnen des Dashboards**
+### 1. Öffnen des Dashboards
 
 Eingabe: Der Benutzer gibt die URL im Browser ein.
 
@@ -9,7 +9,7 @@ Erwartung: Die Anwendung wird geladen und zeigt die Anmeldeseite (oder das Dashb
 
 Ergebnis: korrekt
 
-**2. Einloggen**
+### 2. Einloggen
 
 Eingabe: Der Benutzer gibt die Anmeldedaten ein.
 
@@ -18,7 +18,7 @@ einschließlich der Anzahl der kritischen Ereignisse in der Navigationsleiste).
 
 Ergebnis: korrekt
 
-**3. Anzeige des Dashboards**
+### 3. Anzeige des Dashboards
 
 Eingabe: Der Benutzer klickt in der Navigationsleiste auf den Titel "Security Event Detection" oder die "Dashboard"-Taste.
 
@@ -26,7 +26,7 @@ Erwartung: Das Dashboard wird angezeigt (wie bei 2. Einloggen).
 
 Ergebnis: korrekt
 
-**4. Alle Ereignisse anzeigen**
+### 4. Alle Ereignisse anzeigen
 
 Eingabe: Der Benutzer klickt auf die "All Events"-Taste in der Navigationsleiste.
 
@@ -35,7 +35,7 @@ Außerdem werden über der Tabelle eine Suchleiste, Filteroptionen und Sortierop
 
 Ergebnis: korrekt
 
-**5. Alle Ereignisse durchsuchen**
+### 5. Alle Ereignisse durchsuchen
 
 Eingabe: Eine Suchbegriff wird eingegeben.
 
@@ -43,7 +43,7 @@ Erwartung: Es werden (ohne Enter zu drücken) sofort nur noch die Ergebnisse des
 
 Ergebnis: korrekt
 
-**6. Alle Ereignisse filtern**
+### 6. Alle Ereignisse filtern
 
 Eingabe: In dem "Sort by"-Menü wird ein Eintrag ausgewählt.
 
@@ -51,7 +51,7 @@ Erwartung: Es werden nur noch die Ergebnisse der Filteroption angezeigt.
 
 Ergebnis: korrekt
 
-**7. Alle Ereignisse sortieren**
+### 7. Alle Ereignisse sortieren
 
 Eingabe: In dem "Order by"-Menü wird ein Eintrag ausgewählt.
 
@@ -59,7 +59,7 @@ Erwartung: Es werden die Ergebnisse in der entsprechende Reihenfolge (nach dem D
 
 Ergebnis: korrekt
 
-**8. Kritische Ereignisse anzeigen**
+### 8. Kritische Ereignisse anzeigen
 
 Eingabe: Der Benutzer klickt auf die Schaltfläche "Critical Events" in der Navigationsleiste.
 
@@ -67,7 +67,7 @@ Erwartung: Es wird eine Tabelle der kritischen Ereignisse angezeigt (vom Aufbau 
 
 Ergebnis: korrekt
 
-**9. Dateien hochladen**
+### 9. Dateien hochladen
 
 Eingabe: Der Benutzer klickt auf die Schaltfläche "Upload File" in der Navigationsleiste.
 
@@ -80,7 +80,7 @@ Wenn die ausgewählte(n) Datei(en) bereits hochgeladen wurden erscheint die Fehl
 
 Ergebnis: korrekt
 
-**10. Unterschiedliche Dashboards anzeigen**
+### 10. Unterschiedliche Dashboards anzeigen
 
 Eingabe: Der Benutzer geht mit dem Mauszeiger auf die Schaltfläche "Dashboard" in der Navigationsleiste und dann auf eins der 3 Dashboards 
 im Untermenü.
@@ -90,7 +90,7 @@ anzeigen welche Diagramme ausgewählt wurden.
 
 Ergebnis: korrekt
 
-**11. Diagramme konfigurieren**
+### 11. Diagramme konfigurieren
 
 Eingabe: Der Benutzer klickt auf das Zahnrad-Symbol eines Diagramms, ändert die Parameter und bestätigt mit "Submit".
 
@@ -98,7 +98,7 @@ Erwartung: Das dazugehörige Diagramm wird mit den neuen Parameter Werten entspr
 
 Ergebnis: korrekt
 
-**12. Parameter der Sicherheitsvorfälle konfigurieren**
+### 12. Parameter der Sicherheitsvorfälle konfigurieren
 
 Eingabe: Der Benutzer klickt auf das Zahnrad-Symbol in der Navigationsleiste, ändert die Parameter und bestätigt mit "Change Settings".
 
@@ -106,7 +106,7 @@ Erwartung: Die Diagramme werden bei Bedarf entsprechend angepasst.
 
 Ergebnis: korrekt
 
-**13. Abmelden**
+### 13. Abmelden
 
 Eingabe: Der Benutzer klickt auf die Schaltfläche "Logout" in der Navigationsleiste.
 
