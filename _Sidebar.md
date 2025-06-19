@@ -9,7 +9,7 @@
 <ul>
   <li>Wiki articles
     <ul>
-      <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Login-mit-Keycloak">Login mit Keycloak</a></li>
+      <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Login-Keycloak">Login mit Keycloak</a></li>
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/AuthGuard-mit-Keycloak">AuthGuard mit Keycloak</a></li>
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/ChartVisibility-Service">ChartVisibility Service</a></li>
       <li><a href="https://github.com/jastit00/IT-Sec-Projekt/wiki/Preset-ID-Service">Preset ID Service</a></li>
