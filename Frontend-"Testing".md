@@ -1,116 +1,116 @@
 Author: Michaja Hummel
 
-## Beschreibung der Benutzereingaben und der zu erwartenden Ergebnisse
+## Description of user input and the expected results
 
-### 1. Öffnen des Dashboards
+### 1. Open the dashboard
 
-Eingabe: Der Benutzer gibt die URL im Browser ein.
+Input: The user enters the URL in the browser.
 
-Erwartung: Die Anwendung wird geladen und zeigt die Anmeldeseite (oder das Dashboard, wenn man schon eingeloggt ist) an.
+Expectation: The application is loaded and displays the login page (or the dashboard if you are already logged in).
 
-Ergebnis: korrekt
+Result: correct
 
-### 2. Einloggen
+### 2. Log in
 
-Eingabe: Der Benutzer gibt die Anmeldedaten ein.
+Input: The user enters the login data.
 
-Erwartung: Login erfolgreich und Weiterleitung auf das Dashboard 1 (auf dem 4 der Diagramme bzw. die Tabelle angezeigt werden, 
-einschließlich der Anzahl der kritischen Ereignisse in der Navigationsleiste).
+Expectation: Login successful and redirection to dashboard 1 (on which 4 of the diagrams or the table are displayed, 
+including the number of critical events in the navigation bar).
 
-Ergebnis: korrekt
+Result: correct
 
-### 3. Anzeige des Dashboards
+### 3. Display of dashboard
 
-Eingabe: Der Benutzer klickt in der Navigationsleiste auf den Titel "Security Event Detection" oder die "Dashboard"-Taste.
+Input: The user clicks on the title "Security Event Detection" or the "Dashboard" button in the navigation bar.
 
-Erwartung: Das Dashboard wird angezeigt (wie bei 2. Einloggen).
+Expectation: The dashboard is displayed (as descripted in 2. Log in).
 
-Ergebnis: korrekt
+Result: correct
 
-### 4. Alle Ereignisse anzeigen
+### 4. Display all events
 
-Eingabe: Der Benutzer klickt auf die "All Events"-Taste in der Navigationsleiste.
+Input: The user clicks on the "All Events" button in the navigation bar.
 
-Erwartung: Es wird eine Tabelle aller Ereignisse angezeigt (mit Zeitstempel, Ereignis-Typ, Status, IP-Adressen und Ereignisdetails). 
-Außerdem werden über der Tabelle eine Suchleiste, Filteroptionen und Sortieroptionen (Datum auf- oder absteigend) angezeigt.
+Expectation: A table of all events is displayed (with timestamp, event type, status, IP addresses and event details). 
+A search bar, filter options and sorting options (date ascending or descending) are also displayed above the table.
 
-Ergebnis: korrekt
+Result: correct
 
-### 5. Alle Ereignisse durchsuchen
+### 5. Search all events
 
-Eingabe: Eine Suchbegriff wird eingegeben.
+Input: A search term is entered.
 
-Erwartung: Es werden (ohne Enter zu drücken) sofort nur noch die Ergebnisse des Suchbegriffs angezeigt.
+Expectation: Only the results of the search term are displayed immediately (without pressing Enter).
 
-Ergebnis: korrekt
+Result: correct
 
-### 6. Alle Ereignisse filtern
+### 6. Filter all events
 
-Eingabe: In dem "Sort by"-Menü wird ein Eintrag ausgewählt.
+Input: An entry is selected in the “Sort by” menu.
 
-Erwartung: Es werden nur noch die Ergebnisse der Filteroption angezeigt.
+Expectation: Only the results of the filter option are displayed.
 
-Ergebnis: korrekt
+Result: correct
 
-### 7. Alle Ereignisse sortieren
+### 7. Sort all events
 
-Eingabe: In dem "Order by"-Menü wird ein Eintrag ausgewählt.
+Input: An entry is selected in the “Order by” menu.
 
-Erwartung: Es werden die Ergebnisse in der entsprechende Reihenfolge (nach dem Datum sortiert) angezeigt.
+Expectation: The results are displayed in the corresponding order (sorted by date).
 
-Ergebnis: korrekt
+Result: correct
 
-### 8. Kritische Ereignisse anzeigen
+### 8. Display critical events
 
-Eingabe: Der Benutzer klickt auf die Schaltfläche "Critical Events" in der Navigationsleiste.
+Input: The user clicks on the “Critical Events” button in the navigation bar.
 
-Erwartung: Es wird eine Tabelle der kritischen Ereignisse angezeigt (vom Aufbau entsprechend der Tabelle aller Ereignisse).
+Expectation: A table of critical events is displayed (with the same structure as the table of all events).
 
-Ergebnis: korrekt
+Result: correct
 
-### 9. Dateien hochladen
+### 9. Upload files
 
-Eingabe: Der Benutzer klickt auf die Schaltfläche "Upload File" in der Navigationsleiste.
+Input: The user clicks on the “Upload File” button in the navigation bar.
 
-Erwartung: Ein Datei-Upload-Fenster wird geöffnet, in dem der Benutzer eine oder mehrere Log-Dateien auswählen kann.
+Expectation: A file upload window opens in which the user can select one or more log files.
 
-Eingabe: Der Benutzer wählt eine oder mehrere Dateien aus und klickt auf "Hochladen".
+Input: The user selects one or more files and clicks on “Upload”.
 
-Erwartung: Wenn die ausgewählte(n) Datei(en) nicht bereits hochgeladen wurden, werden sie hochgeladen und ein Pop-Up mit ID, Status, Datei-Name, erstellte DB-Einträge und Anzahl der Sicherheitsvorfälle (mit Einorndung der Kategorie) erscheint.
-Wenn die ausgewählte(n) Datei(en) bereits hochgeladen wurden erscheint die Fehlermeldung: "Error: This File was already uploaded."
+Expectation: If the selected file(s) have not already been uploaded, they will be uploaded and a pop-up with ID, status, file name, created DB entries and number of security incidents (with categorization) will appear.
+If the selected file(s) have already been uploaded, the following error message appears: “Error: This file was already uploaded.”
 
-Ergebnis: korrekt
+Result: correct
 
-### 10. Unterschiedliche Dashboards anzeigen
+### 10. Display different dashboards
 
-Eingabe: Der Benutzer geht mit dem Mauszeiger auf die Schaltfläche "Dashboard" in der Navigationsleiste und dann auf eins der 3 Dashboards 
-im Untermenü.
+Input: The user moves the mouse pointer to the "Dashboard" button in the navigation bar and then to one of the 3 dashboards 
+in the submenu.
 
-Erwartung: Das entsprechende Dashboard wird geladen mit den dazugehörigen Diagrammen und neben dem Untermenü erscheinen Kontrollkästchen die 
-anzeigen welche Diagramme ausgewählt wurden.
+Expectation: The corresponding dashboard is loaded with the associated diagrams and checkboxes appear next to the submenu to show 
+which diagrams have been selected.
 
-Ergebnis: korrekt
+Result: correct
 
-### 11. Diagramme konfigurieren
+### 11 Configure diagrams
 
-Eingabe: Der Benutzer klickt auf das Zahnrad-Symbol eines Diagramms, ändert die Parameter und bestätigt mit "Submit".
+Input: The user clicks on the cogwheel symbol of a diagram, changes the parameters and confirms with "Submit".
 
-Erwartung: Das dazugehörige Diagramm wird mit den neuen Parameter Werten entsprechend angepasst.
+Expectation: The corresponding diagram is adjusted accordingly with the new parameter values.
 
-Ergebnis: korrekt
+Result: correct
 
-### 12. Parameter der Sicherheitsvorfälle konfigurieren
+### 12. Configure the parameters of the security incidents
 
-Eingabe: Der Benutzer klickt auf das Zahnrad-Symbol in der Navigationsleiste, ändert die Parameter und bestätigt mit "Change Settings".
+Input: The user clicks on the cogwheel symbol in the navigation bar, changes the parameters and confirms with "Change Settings".
 
-Erwartung: Die Diagramme werden bei Bedarf entsprechend angepasst.
+Expectation: The diagrams are adjusted accordingly if required.
 
-Ergebnis: korrekt
+Result: correct
 
-### 13. Abmelden
+### 13. Log out
 
-Eingabe: Der Benutzer klickt auf die Schaltfläche "Logout" in der Navigationsleiste.
+Input: The user clicks on the "Logout" button in the navigation bar.
 
-Erwartung: Der Benutzer wird abgemeldet und auf die Anmeldeseite umgeleitet.
+Expectation: The user is logged out and redirected to the login page.
 
-Ergebnis: korrekt
+Result: correct
