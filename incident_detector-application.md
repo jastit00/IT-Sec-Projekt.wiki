@@ -98,7 +98,7 @@ Afterwards, the function continues iterating over the recorded critical configur
 
 This file contains the logic to detect possible concurrent logins. The function is called `detect_concurrent_logins`.
 
-Firstly, all the successful UserLogin entries are taken form the database. By iterating over them, fields username and terminal are stored in a dictionary. In each iteration, the function checks whether the username is already stored into the dictionary. If two logging events with the username are found, a searching for a logout, with the first login's terminal value and with a timestamp prior the second login, is performed.
+Firstly, all the successful `UserLogin` entries are taken form the database. By iterating over them, fields username and terminal are stored in a dictionary. In each iteration, the function checks whether the username is already stored into the dictionary. If two logging events with the username are found, a searching for a logout, with the first login's terminal value and with a timestamp prior the second login, is performed.
 
 If no logout is found, the second login is seen as a concurrent login and an incident is generated.
 
@@ -114,3 +114,18 @@ The file `tests.py` contains all the tests performed to evaluate the accuracy of
 
 > [!NOTE]
 > Unlike the functions in `log_processor`, that make entries in the real database, tests are restricted to work with their own database. Therefore, the test are performed in an isolated environment, by copying the functions to generate the entries in the test's database, just like in the real database.
+
+
+## Further development areas
+
+### Parallelization
+
+The larger the log files, the more computation time is required. Therefore, parallelization of the code would implies an increase in its effectiveness.
+Explicit parallelization methods or data-parallelization techniques are suggested to implement the following basic workflow.
+The master node slices the initial log in smaller pieces and distribute it among several CPUs (nodes) to balance the load.
+Each slave node would run the whole program, creating and accessing its own database and sharing with the master node the identified incidents.
+The master node gather all the identified incidents and elaborates the report on the current system threats.
+
+
+### Logic optimization
+Several test have failed. It is suggested the improvement of the logic behind the used functions.
