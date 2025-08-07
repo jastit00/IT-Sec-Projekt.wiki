@@ -1,6 +1,6 @@
 # Modul: Preset ID Service
 
-Author: Michaja Hummel
+Author: Michaja
 
 ## Introduction
 
