@@ -1,4 +1,4 @@
-Author: Michaja Hummel
+Author: Michaja
 
 ## Description of user input and the expected results
 
