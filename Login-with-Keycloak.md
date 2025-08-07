@@ -1,6 +1,6 @@
 # Module: Login with Keycloak
 
-Author: Michaja Hummel, Marcel Nicklaß
+Author: Michaja, Marcel Nicklaß
 
 ## Introduction
 
